@@ -1,0 +1,10 @@
+partdown 2
+part "Drive sled front and handle" {
+  material "PETG"
+  color "#2b4a39"
+  bought
+  designation ""
+  // The real mount from its print file, without the device in it.
+  body = import("drive_sled.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
