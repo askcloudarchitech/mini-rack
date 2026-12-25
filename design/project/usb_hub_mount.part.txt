@@ -1,0 +1,10 @@
+partdown 2
+part "Ejay USB hub mount 1U" {
+  material "PETG"
+  color "#2b4a39"
+  bought
+  designation ""
+  // The real mount from its print file, without the device in it.
+  body = import("usb_hub_mount.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
