@@ -42,7 +42,7 @@ Single parts are in [`print/stl`](print/stl). The files have not been test-slice
 | USB hub mount, 1U | Holds an Ejay USB hub at the front |
 | Barrel jack keystone | Puts a 5.5 x 2.1 mm panel jack (10.75 mm thread) in a keystone port. A separate lock clip behind it takes the push when you plug in |
 | Keystone blank | Fills an unused keystone port and clicks in from behind |
-| Drive tray fronts | A front plate and pull handle for each drive, with no latch or springs. They screw onto printed Huawei-style tray rails |
+| Drive tray fronts | A front plate and pull handle for each drive, with no latch or springs. They screw onto the sleds from [Sin's caddy](https://makerworld.com/en/models/1165457-3-5-inch-server-hard-drive-caddy-huawei-compatible) and replace its original front, because the right springs for that were hard to find |
 | Drive exhaust | Collar, cable well, lid, hood and 3U plate that duct a 120 mm fan to the drive bay |
 | Case fan plate, 3U | Holds a Noctua NF-A9x14 |
 | Power panel, 1U back | Fused inlet, three keystone ports and a tray for the supply |
@@ -69,7 +69,7 @@ These parts are used in the rack but are not in this repository. Get them from t
 | Patch panel and labels: Customizable 10" Keystone Panel, 12 ports | See its page | [MakerWorld](https://makerworld.com/en/models/2964908) |
 | Mini PC mount: made with 10in Server Rack Mount Generator | StanDaMan | [MakerWorld](https://makerworld.com/en/models/3331930) |
 | Drive bay and its SATA bars: 10" Rack 2U 6-Bay 3.5" HDD Bay - Huawei V3 Trays (CC BY-NC-ND 4.0) | Texion | [MakerWorld](https://makerworld.com/en/models/3283954-10-rack-2u-6-bay-3-5-hdd-bay-huawei-v3-trays) |
-| Drive tray rails: the thin frame of a printable Huawei-compatible 3.5 inch tray (Nas-s1-v1.2) | Sin | Link to be added |
+| Drive sleds: 3.5-inch Server Hard Drive Caddy (Huawei Compatible). Only the sled is used, not its front (Standard Digital File License) | Sin | [MakerWorld](https://makerworld.com/en/models/1165457-3-5-inch-server-hard-drive-caddy-huawei-compatible) |
 
 HomeRacker is by [KellerLab](https://makerworld.com/en/@kellerlab), and its models are licensed under CC BY-SA 4.0. The bars, connectors, feet, lock pins, adapters and end covers here were generated from its files. The covers, handles and LED clips were made to fit them. HomeRacker is an unregistered trademark of Patrick Poetz. This project is not affiliated with it.
 
