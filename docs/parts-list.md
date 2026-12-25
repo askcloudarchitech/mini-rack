@@ -129,6 +129,6 @@ Product links are examples that match the listed size, not parts that have all b
 | Drive screws, 6-32 x 1/4 in flat head | 1 pack | To fix the 3.5 inch drives to their trays. | ★ [DSLRKIT, 50 pack](https://www.amazon.com/dp/B016OCJQBQ?tag=askcloudar07f-20) |
 | TP-Link TL-SG108 switch | 1 | Fits the switch mount in the credits. | [TL-SG108](https://www.amazon.com/dp/B00A121WN6?tag=askcloudar07f-20) |
 | USB-A to 3.5 x 1.35 mm power cable | 1 | Runs a 5 V TL-SG108 from a USB port. Check that the label on your switch says 5 V. | ★ [Vancle, 2 pack](https://www.amazon.com/dp/B0H756SX81?tag=askcloudar07f-20) |
-| Ejay USB hub | 1 | The mount was made for one model. Check your hub against `src/usb-hub-mount.step`. | [Search](https://www.amazon.com/s?k=EJAY+USB+hub+aluminum&tag=askcloudar07f-20) |
+| Ejay USB hub | 1 | The 1U hub mount was made for this one. The page may offer several versions, so compare yours with `src/usb-hub-mount.step`. | ★ [EJAY aluminum mountable USB hub](https://www.amazon.com/dp/B0DS3YXK4X?tag=askcloudar07f-20) |
 | UniFi AC Mesh (UAP-AC-M) | 1 | Optional. An older model, so stock varies. | [UAP-AC-M](https://www.amazon.com/dp/B01MYF9JWM?tag=askcloudar07f-20) |
 | Ratcheting crimper | 1 | For the terminals above. | ★ [TICONN crimper](https://www.amazon.com/dp/B07S4HDGK9?tag=askcloudar07f-20) |
