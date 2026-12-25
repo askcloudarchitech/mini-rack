@@ -6,8 +6,8 @@ A 10-inch, 3D-printed server rack for a six-drive NAS, a mini PC, a network swit
 
 | Version | What it is |
 |---|---|
-| [v1](https://github.com/askcloudarchitech/mini-rack/releases/tag/v1) | TL-SG108 switch, access point tied to the back, original power panel |
-| [v2](https://github.com/askcloudarchitech/mini-rack/releases/tag/v2) | PoE switch, access point inside, redesigned power panel. In progress |
+| [v1](https://github.com/askcloudarchitech/mini-rack/tree/v1) | TL-SG108 switch, access point tied to the back, original power panel |
+| [v2](https://github.com/askcloudarchitech/mini-rack/tree/v2) | PoE switch, access point inside, redesigned power panel. In progress |
 
 **You are looking at v2.** v2 is the planned upgrade. It adds a PoE switch, moves the access point inside, and has a new power panel. **It isn't finished:** the PoE switch has no mount yet, so use the 1U blank panel over that slot.
 
