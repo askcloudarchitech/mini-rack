@@ -71,6 +71,8 @@ File: [`print/3-server-u-parts.3mf`](../print/3-server-u-parts.3mf)
 | [ ] | Cord clamp bar | 1 | 7 |
 | [ ] | Access point panel 1U | 1 | 8 |
 | [ ] | Blank panel 1U | 1 | 8 |
+| [ ] | Drive tray front plate | 6 | 9 |
+| [ ] | Drive tray pull handle | 6 | 9 |
 
 ![Plates](../images/plates-3-server-u-parts.jpg)
 
@@ -103,7 +105,9 @@ See [Credits](../README.md#credits-and-downloaded-parts).
 | Mains wire, 16 AWG or thicker | 1 | Stranded, 300 V or more, in three colors. About 40 cm of each, from inlet to supply. |
 | 12 V wire, 10 AWG | 1 | Red and black, for the short run from the supply to the fuse block. |
 | Flame-retardant filament, V-0 | 1 | For the power supply panel, its covers and the divider. About 400 g. |
-| Huawei V3 3.5 inch drive trays | 6 | For the drive bay. Links are on its MakerWorld page |
+| M3 x 30 screws | 12 | Two per tray, to join the pull handle to its front plate. Fit these first |
+| M3 x 5 screws | 12 | Two per tray, to join the front plate to the printed tray rails |
+| Huawei V3 3.5 inch drive trays (alternative) | 6 | Bought trays, instead of the printed rails and fronts. Links are on the drive bay page |
 | SATA 7+15 pin extension adapters, male to female | 6 | For the drive bay. Its page also lists the screws and nuts |
 | 12 V COB LED strip, 8 mm wide, up to 2.2 mm thick | 1.5 m | Seven pieces: four 225 mm, two 190 mm, one 210 mm |
 | Mean Well LRS-200-12 or LRS-350-12 | 1 | Size it for your own drives and boards |
