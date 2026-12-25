@@ -137,6 +137,6 @@ Product links are examples that match the listed size, not parts that have all b
 | Molex to SATA power splitter, 1 to 3 | 1 | For the other three drives. Do not run all six from one SATA plug: starting together, they can overload it. | ★ [ELFJMZP Molex to 3 SATA](https://www.amazon.com/dp/B0F9TPQL3J?tag=askcloudar07f-20) |
 | Drive screws, 6-32 x 1/4 in flat head | 1 pack | To fix the 3.5 inch drives to their trays. | ★ [DSLRKIT, 50 pack](https://www.amazon.com/dp/B016OCJQBQ?tag=askcloudar07f-20) |
 | 8-port 2.5G PoE switch | 1 | Planned for v2, not bought yet. Its mount is still to be made. | [Real HD 8-port 2.5G PoE](https://www.amazon.com/dp/B0H5BYMB6K?tag=askcloudar07f-20) |
-| Ejay USB hub | 1 | The mount was made for one model. Check your hub against `src/usb-hub-mount.step`. | [Search](https://www.amazon.com/s?k=EJAY+USB+hub+aluminum&tag=askcloudar07f-20) |
+| Ejay USB hub | 1 | The 1U hub mount was made for this one. The page may offer several versions, so compare yours with `src/usb-hub-mount.step`. | ★ [EJAY aluminum mountable USB hub](https://www.amazon.com/dp/B0DS3YXK4X?tag=askcloudar07f-20) |
 | UniFi AC Mesh (UAP-AC-M) | 1 | Optional. An older model, so stock varies. | [UAP-AC-M](https://www.amazon.com/dp/B01MYF9JWM?tag=askcloudar07f-20) |
 | Ratcheting crimper | 1 | For the terminals above. | ★ [TICONN crimper](https://www.amazon.com/dp/B07S4HDGK9?tag=askcloudar07f-20) |
