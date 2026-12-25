@@ -82,6 +82,10 @@ See [Credits](../README.md#credits-and-downloaded-parts).
 
 Product links are examples that match the listed size, not parts that have all been tested in this rack. "Search" opens a list to choose from. Check the size, rating and seller before you buy, above all for the mains parts.
 
+★ marks a product that was bought for this build.
+
+### Rack hardware
+
 | Part | Count | Note | Amazon |
 |---|---|---|---|
 | Lock pins, 3D printed | 170 | 80 for the frame and feet, 28 for the adapters, 40 for the covers, 8 for the handles, 14 spare. Print lockpin.scad with its default settings. | Printed |
@@ -90,15 +94,15 @@ Product links are examples that match the listed size, not parts that have all b
 | M3 x 12 screws | 10 | Six for the collar, four for the hood. | [M3 screw kit](https://www.amazon.com/dp/B0C8M4WK8D?tag=askcloudar07f-20) |
 | M3 x 8 screws | 2 | For the cable lid. | [M3 screw kit](https://www.amazon.com/dp/B0C8M4WK8D?tag=askcloudar07f-20) |
 | M4 x 5 flat-head screws | 4 | For the sides of the power supply. Longer ones could reach the electronics. | [M4 x 5 flat head, 50 pack](https://www.amazon.com/dp/B08WHTQ7SJ?tag=askcloudar07f-20) |
-| Fused C14 inlet | 1 | Rated 10 A or more, with a fuse of 10 A or less. With M3 heat-set inserts and screws, 36 mm apart. Check the listing: 36 mm between the screw holes, for a 27.7 x 31.4 mm cutout. | [Baomain fused C14 inlet, 10 A, 2 pack](https://www.amazon.com/dp/B0GCHKKP9N?tag=askcloudar07f-20) |
-| Keystone jacks | 14 | Three for the power supply panel, and up to 11 for the patch panel. The barrel jack takes one port. | [Cat6 keystone couplers, 24 pack](https://www.amazon.com/dp/B0D22R75VC?tag=askcloudar07f-20) |
+| Fused C14 inlet | 1 | Rated 10 A or more, with a fuse of 10 A or less. With M3 heat-set inserts and screws, 36 mm apart. The starred one was bought for this build. Fit a fuse of 10 A or less, whatever comes with it. Its wires must be 16 AWG or thicker and reach the supply. For any other inlet, check for 36 mm between the screw holes and a 27.7 x 31.4 mm cutout. | ★ [FILSHU fused C14 inlet with wires, 2 pack](https://www.amazon.com/dp/B081ZFHRGW?tag=askcloudar07f-20) |
+| Keystone jacks | 14 | Three for the power supply panel, and up to 11 for the patch panel. The barrel jack takes one port. | ★ [Sokqovt Cat6 keystone couplers, 24 pack](https://www.amazon.com/dp/B0D22R75VC?tag=askcloudar07f-20) |
 | Two-core wire, 22 AWG | 1 | Stranded red and black pair. Cut one 350 mm, two 300 mm, two 130 mm and two 110 mm: about 1.5 m, so buy 2 m. | [BNTECHGO 22 AWG red and black, 25 ft](https://www.amazon.com/dp/B077XBWX8V?tag=askcloudar07f-20) |
 | M3 heat-set inserts | 6 | Two for the inlet, up to 10 mm long. Four for the Mini-ITX standoffs, up to 8.6 mm long. Check the size: the inlet holes are 3.75 mm, so buy inserts made for a hole about that wide. | [Search](https://www.amazon.com/s?k=M3+heat+set+inserts+4.2mm+OD&tag=askcloudar07f-20) |
-| Barrel lead, 5.5 x 2.1 mm, male to male | 1 | 18 AWG, about 30 cm, from the patch panel to the mini PC. | [18 AWG, 1 ft, male to male](https://www.amazon.com/dp/B0G4W173LV?tag=askcloudar07f-20) |
+| Barrel lead, 5.5 x 2.1 mm, male to male | 1 | 18 AWG, about 30 cm, from the patch panel to the mini PC. Check your mini PC first: if its socket is 5.5 x 2.5 mm, a 2.1 mm plug will not go in, so you need a lead with 2.1 mm on one end and 2.5 mm on the other. | [GGIPOWY 18 AWG, 1 ft, 3 pack](https://www.amazon.com/dp/B0FKS4FRYL?tag=askcloudar07f-20) |
 | Panel barrel jack, 5.5 x 2.1 mm, with leads | 1 | For the keystone insert in the patch panel. 10.75 mm thread, with a nut. | [Search](https://www.amazon.com/s?k=5.5x2.1mm+DC+barrel+jack+panel+mount+female+pigtail+18AWG+nut&tag=askcloudar07f-20) |
 | Inline fuse holders and fuses | 4 | One per 12 V wire, at the supply: 1 A for the fan, 3 A for the lights, 5 A for the mini PC, and one for the board and drives to suit its wire. The linked holders come with 15 A fuses. Replace those with the sizes here. | [MuHize holders, 16 AWG, 10 pack](https://www.amazon.com/dp/B07XLZN1Y1?tag=askcloudar07f-20), [fuses](https://www.amazon.com/s?k=ATC+blade+fuse+assortment+1A+3A+5A+7.5A+10A&tag=askcloudar07f-20) |
 | Insulated push-on terminals | 3 | Fully insulated, to fit the tabs of your inlet, usually 6.3 mm. | [Search](https://www.amazon.com/s?k=fully+insulated+female+spade+terminals+6.3mm+16-14+AWG&tag=askcloudar07f-20) |
-| Insulated fork terminals | 10 | For the supply screws, to suit each wire. | [Search](https://www.amazon.com/s?k=insulated+fork+terminals+assortment+22-10+AWG&tag=askcloudar07f-20) |
+| Insulated fork terminals | 10 | For the supply screws, to suit each wire. | ★ [TICONN terminal kit, 120 pcs](https://www.amazon.com/dp/B0FRD3L93Z?tag=askcloudar07f-20) |
 | Mains wire, 16 AWG or thicker | 1 | Stranded, 300 V or more, in three colors. About 40 cm of each, from inlet to supply. | [Search](https://www.amazon.com/s?k=16+AWG+stranded+wire+600V+UL+black+white+green&tag=askcloudar07f-20) |
 | Zip ties, 4.8 mm wide | 4 | At least 250 mm long. Two for the access point, two for the injector. UV-proof ones last longer. | [Search](https://www.amazon.com/s?k=UV+resistant+zip+ties+12+inch+4.8mm+black&tag=askcloudar07f-20) |
 | M3 x 30 screws | 12 | Two per tray, to join the pull handle to its front plate. Fit these first | [M3 screw kit](https://www.amazon.com/dp/B0C8M4WK8D?tag=askcloudar07f-20) |
@@ -106,9 +110,25 @@ Product links are examples that match the listed size, not parts that have all b
 | Huawei V3 3.5 inch drive trays (alternative) | 6 | Bought trays, instead of the printed rails and fronts. Links are on the drive bay page | [Search](https://www.amazon.com/s?k=Huawei+V3+3.5+inch+hard+drive+tray+caddy&tag=askcloudar07f-20) |
 | SATA 7+15 pin extension adapters, male to female | 6 | For the drive bay. Its page also lists the screws and nuts. Compare the shape with the one linked there before you buy. | [chenyang SATA 22-pin adapter with screw holes](https://www.amazon.com/dp/B00S5WOSOY?tag=askcloudar07f-20) |
 | 12 V COB LED strip, 8 mm wide, up to 2.2 mm thick | 1.5 m | Seven pieces: four 225 mm, two 190 mm, one 210 mm | [BTF-Lighting 12 V COB, 8 mm, 3000K, 16.4 ft](https://www.amazon.com/dp/B0828YGB39?tag=askcloudar07f-20) |
-| Mean Well LRS-200-12 or LRS-350-12 | 1 | Size it for your own drives and boards | [LRS-350-12](https://www.amazon.com/dp/B07VTLJS18?tag=askcloudar07f-20), [LRS-200-12](https://www.amazon.com/s?k=Mean+Well+LRS-200-12&tag=askcloudar07f-20) |
+| Mean Well LRS-200-12 or LRS-350-12 | 1 | Size it for your own drives and boards | ★ [LRS-350-12](https://www.amazon.com/dp/B07VTLJS18?tag=askcloudar07f-20), ★ [LRS-200-12](https://www.amazon.com/dp/B0874XQ82F?tag=askcloudar07f-20) |
 | Noctua NF-F12 5V PWM | 1 | Behind the drive bay. Runs on 5 V, never 12 V. Label the lead. | [NF-F12 5V PWM](https://www.amazon.com/dp/B07DXDQKZM?tag=askcloudar07f-20) |
-| Noctua NF-A9x14 PWM (12 V) | 1 | Case fan. Runs on 12 V. Label the lead. | [NF-A9x14 PWM](https://www.amazon.com/dp/B009NQM7V2?tag=askcloudar07f-20) |
-| TP-Link TL-SG108 switch | 1 | Fits the linked switch mount. | [TL-SG108](https://www.amazon.com/dp/B00A121WN6?tag=askcloudar07f-20) |
+| Noctua NF-A9x14 PWM (12 V) | 1 | Case fan. Runs on 12 V. Label the lead. | ★ [NF-A9x14 PWM](https://www.amazon.com/dp/B009NQM7V2?tag=askcloudar07f-20) |
+
+### Computers, network and drive wiring
+
+| Part | Count | Note | Amazon |
+|---|---|---|---|
+| Mini-ITX NAS board, 8 SATA ports | 1 | Core i5-8265U, two 2.5G ports. The cutout in the Mini-ITX tray is for its ports. | ★ [Staclik Mini-ITX NAS board](https://www.amazon.com/dp/B0FNQM7PWR?tag=askcloudar07f-20) |
+| 32 GB DDR4-3200 SODIMM | 1 | Laptop-size memory for the board. | [Timetec 32 GB SODIMM](https://www.amazon.com/dp/B08KRMK2TL?tag=askcloudar07f-20) |
+| NVMe drive, M.2 2280 | 1 | For the operating system. | ★ [Kingston NV3 1 TB](https://www.amazon.com/dp/B0DBR3DZWG?tag=askcloudar07f-20) |
+| 12 V DC-ATX supply (PicoPSU type), 200 W | 1 | Powers the board and drives from the 12 V supply, on its own fuse. | ★ [Thsion PicoPSU 200 W](https://www.amazon.com/dp/B0FWCCHCD5?tag=askcloudar07f-20) |
+| DC pigtail, 5.5 x 2.5 mm male, 14 AWG | 1 | From the 12 V supply, through its fuse, to the PicoPSU. | ★ [GGIPOWY 14 AWG pigtails, 2 pack](https://www.amazon.com/dp/B0GF7WB7BY?tag=askcloudar07f-20) |
+| SATA data cables, 12 in, right angle | 6 | One per drive. | ★ [ADCAUDX, 3 pack (buy 2)](https://www.amazon.com/dp/B0CDQLJ4JS?tag=askcloudar07f-20) |
+| SATA power splitter, 1 to 3 | 1 | For three drives. | ★ [ELFJMZP SATA to 3 SATA](https://www.amazon.com/dp/B0FB88X8PN?tag=askcloudar07f-20) |
+| Molex to SATA power splitter, 1 to 3 | 1 | For the other three drives. Do not run all six from one SATA plug: starting together, they can overload it. | ★ [ELFJMZP Molex to 3 SATA](https://www.amazon.com/dp/B0F9TPQL3J?tag=askcloudar07f-20) |
+| Drive screws, 6-32 x 1/4 in flat head | 1 pack | To fix the 3.5 inch drives to their trays. | ★ [DSLRKIT, 50 pack](https://www.amazon.com/dp/B016OCJQBQ?tag=askcloudar07f-20) |
+| TP-Link TL-SG108 switch | 1 | Fits the switch mount in the credits. | [TL-SG108](https://www.amazon.com/dp/B00A121WN6?tag=askcloudar07f-20) |
+| USB-A to 3.5 x 1.35 mm power cable | 1 | Runs a 5 V TL-SG108 from a USB port. Check that the label on your switch says 5 V. | ★ [Vancle, 2 pack](https://www.amazon.com/dp/B0H756SX81?tag=askcloudar07f-20) |
 | Ejay USB hub | 1 | The mount was made for one model. Check your hub against `src/usb-hub-mount.step`. | [Search](https://www.amazon.com/s?k=EJAY+USB+hub+aluminum&tag=askcloudar07f-20) |
 | UniFi AC Mesh (UAP-AC-M) | 1 | Optional. An older model, so stock varies. | [UAP-AC-M](https://www.amazon.com/dp/B01MYF9JWM?tag=askcloudar07f-20) |
+| Ratcheting crimper | 1 | For the terminals above. | ★ [TICONN crimper](https://www.amazon.com/dp/B07S4HDGK9?tag=askcloudar07f-20) |
