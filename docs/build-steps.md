@@ -72,7 +72,7 @@ Screw the panel into the spare 1U. From inside, push each lead's threaded end ou
 
 ## 18. Slide in the drives
 
-Put the six drive trays together first. Screw the pull handle to the front plate from behind with two M3 x 30 screws, then screw the plate to the tray rails with two M3 x 5 screws. The handle screws are out of reach once the rails are on.
+Put the six drive trays together first. Print only the sled from [Sin's caddy](https://makerworld.com/en/models/1165457-3-5-inch-server-hard-drive-caddy-huawei-compatible) and leave out its spring-loaded front. The simple handles here take its place. Screw the pull handle to the front plate from behind with two M3 x 30 screws, then screw the plate to the tray rails with two M3 x 5 screws. The handle screws are out of reach once the rails are on.
 
 Slide each sled in from the front until its drive seats in the SATA plugs.
 
