@@ -1,0 +1,13 @@
+partdown 2
+part "UniFi AC Mesh antenna" {
+  material "ABS"
+  color "#f3f3f1"
+  bought
+  designation "The two antennas that came with it"
+  // rough: size judged from a photo.
+  sketch base_plan on xz(3) { base = circle(d: 11) }
+  base = extrude(base_plan, 24)
+  sketch blade_plan on xz(15) { blade = rect(16, 165, center: [0, 76], corner: 7) }
+  blade = extrude(blade_plan, 11)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,10 +1,10 @@
 partdown 2
-part "Power supply terminal lid" {
+part "Terminal and channel cover" {
   material "PETG"
   color "#1c1d20"
-  made by print(walls: 3, infill: 25)
-  // The vented terminal cover, reaching 18 mm over the supply.
+  made by print(walls: 4, infill: 100)
+  // Covers the terminals and the mains channel. Its tongues close the cable slots down around the wires. Meant for a flame-retardant (V-0) filament.
   body = import("psu_lid.stl")
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [50, 225, 36.3], z: [0, 0, 1])
+  frame print_bed = place(origin: [50, 230, 36.295], z: [0, 0, 1])
 }

@@ -1,0 +1,10 @@
+partdown 2
+part "Inlet cover" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 4, infill: 100)
+  // Covers the live tabs behind the mains inlet. Meant for a flame-retardant (V-0) filament.
+  body = import("inlet_cover.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-30, 40, 43.6], z: [0, 0, 1])
+}

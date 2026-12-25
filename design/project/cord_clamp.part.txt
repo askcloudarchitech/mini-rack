@@ -1,0 +1,10 @@
+partdown 2
+part "Cord clamp bar" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 4, infill: 100)
+  // Grips the switch cord, 6 to 8.5 mm thick, so that a pull is meant to stop here and not at the terminals.
+  body = import("cord_clamp.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-43.3, 248.5, 17.3], z: [0, 0, 1])
+}

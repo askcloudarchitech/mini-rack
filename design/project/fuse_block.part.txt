@@ -1,0 +1,14 @@
+partdown 2
+part "12 V blade fuse block" {
+  material "ABS"
+  color "#33363c"
+  bought
+  designation "6-way ATC/ATO, with cover and negative bus, 30 A or more in total"
+  // rough: the room kept for it. Look for one no bigger than this.
+  param w: length = 54 in 30..58 "Width"
+  param l: length = 90 in 50..120 "Length"
+  param h: length = 36 in 20..40 "Height with cover"
+  sketch plan on xy { base = rect(w, l) }
+  block = extrude(plan, h)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

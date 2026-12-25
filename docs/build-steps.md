@@ -1,4 +1,4 @@
-# Build steps, v1
+# Build steps, v2
 
 **Mains voltage can kill.** Unplug the rack at the wall before you open or reach into anything, and have someone qualified check the wiring before you plug it in.
 
@@ -48,34 +48,36 @@ Bolt the NF-A9x14 to its own 3U plate, blowing out. It needs 12 V, and the NF-F1
 
 ## 12. Load the power supply panel
 
-Do this on the bench, unplugged, and have someone qualified check it before you plug it in. Set the supply to your mains voltage and lower it into the tray. Fix it with four M4 x 5 flat-head screws through the sides, no longer. Fit the inlet with a fuse of 10 A or less and fully insulated push-on terminals, because its back is open on this panel. Give every 12 V wire its own fuse at the supply. Connect the 12 V leads now, including the 350 mm pair for the lights, with its red wire on +V and its black wire on -V. Lead them out through the slot, then screw on the terminal lid. The cable slot under it is wide enough for a finger, so unplug the rack at the wall before you reach inside.
+Do this on the bench, unplugged, and have someone qualified check it. Set the supply to your mains voltage and lower it in. Fix it with three M4 x 5 flat-head screws, no longer: two on the right, one on the left, turned through the small hole in the channel wall. Fit the inlet with a fuse of 10 A or less and fully insulated push-on terminals.
 
-## 13. Snap the labels into the patch panel
+## 13. Wire and cover the mains
+
+Lay the three inlet wires in the channel, and bring the switch cord in through the side hole. Both run under the divider to L, N and ground. Leave each ground wire longest. Screw the bar down on the cord with two M3 x 12 and tug it hard: it must not slip. Drop in the divider and run the 12 V wires over it, out through the three slots. Fit both covers with M3 x 10. No switch cord yet? Plug its hole. Unplug the rack at the wall before you ever open these covers.
+
+## 14. Fit the 12 V fuse block
+
+Bolt it to the slots in the shelf with M4 screws and nuts, or strap it down. Run one plus and one minus wire to it from the supply, 10 AWG and as short as you can. Every 12 V wire then leaves through its own fuse: 1 A for the case fan, 3 A for the lights, 5 A for the mini PC. For the board and drives, use no more than their wire can carry: 15 A at most on 14 AWG, 10 A on 16 AWG.
+
+## 15. Snap the labels into the patch panel
 
 Do this on the bench. Slip a paper label behind each holder, then press its two legs into the slots above the port. Push the barrel jack through its insert from the front and tighten the nut behind. Turn the jack and nut together until two flats of the nut stand upright, or it will not enter the port. Then clip it into port 1 from the back, bottom edge first, and the network jacks into the rest.
 
-## 14. Mount the rest of the gear
+## 16. Mount the rest of the gear
 
-Mini-ITX first, and plug in the SATA cables while the sides are open. The power supply tray should rest on its rail: fill the gap of about 1 mm with foam or felt tape. For the top pair, start all eight screws loosely, push the mini PC mount up and the hub down, then tighten. The TL-SG108 goes above the patch panel. It draws its 5 V from a USB port, so it needs no mains cord.
+Mini-ITX first, and plug in the SATA cables while the sides are open. The power supply tray should rest on its rail: fill the gap of about 1 mm with foam or felt tape. For the top pair, start all eight screws loosely, push the mini PC mount up and the hub down, then tighten. The new switch goes above the patch panel. Its mount is still to be made, once its size is measured. Until then, screw the 1U blank panel over the open slot, so no hand can reach in.
 
-## 15. Slide in the drives
+## 17. Fit the access point (optional)
+
+Screw the panel into the spare 1U. From inside, push each lead's threaded end out through its hole, then fit the washer and nut outside. With the sides still open, slide the access point in lengthwise from the side, plug in both leads and the network cable, and strap it down. Screw its antennas onto the jacks and lean them outward. Without the access point, fit the blank panel here.
+
+## 18. Slide in the drives
 
 Slide each sled in from the front until its drive seats in the SATA plugs.
 
-## 16. Light it up
+## 19. Light it up
 
-Do this with the sides still off and the power unplugged. Press a clip into each free hole until it sits flat on the bar. Cut the strip at its marks into four 225 mm, two 190 mm and one 210 mm length, or the nearest mark below. Bow each one slightly and tuck it under the lips. Leave the ends reachable for the next step.
+Do this with the sides still off and the power unplugged. Press a clip into each free hole until it sits flat on the bar. Cut the strip at its marks into four 225 mm, two 190 mm and one 210 mm length, or the nearest mark below. Bow each one slightly and tuck it under the lips. Wire all seven in parallel, plus to plus, to the 3 A fuse in the fuse block. Spare clips can hold the wires.
 
-## 17. Wire the lights
-
-Still unplugged. Solder seven red and black pairs of 22 AWG wire end to end, so the strips make one chain: the 350 mm pair from the supply to the front end of the lower left strip, 110 mm around the bar to the strip above it, 300 mm up the front corner, 130 mm to the back strip, then 130, 300 and 110 mm down the right side. Each strip passes the power along, so all seven still run in parallel. Join plus to plus at every end: two strips meet back to front, so follow the printed marks, not the side. Put the 3 A fuse in the red wire within 10 cm of the supply. Tie the two tall wires to the front connectors halfway up. Check plus to minus for a short with a meter before you power up.
-
-## 18. Close the sides
+## 20. Close the sides
 
 Lower covers first, then the upper ones. Six lock pins each, pushed in from outside. Their tongues interlock on the middle depth bar. Left and right are the same print.
-
-## 19. Tie on the access point
-
-Screw the mount into the spare 1U. Feed two zip ties sideways through the access point's cradle and two up and down through the injector's pad. Stand the access point in the cradle with its antennas up and its cable at the bottom, then pull the ties snug, not hard. Tie the injector on with its ports to the sides. The injector's PoE port goes to the access point, and its LAN port to a network jack on the power panel. The injector has its own mains lead, so for now the rack needs a second outlet.
-
-![LED wiring](../images/led-wiring.png)

@@ -9,13 +9,13 @@ A 10-inch, 3D-printed server rack for a six-drive NAS, a mini PC, a network swit
 | [v1](https://github.com/askcloudarchitech/mini-rack/releases/tag/v1) | TL-SG108 switch, access point tied to the back, original power panel |
 | [v2](https://github.com/askcloudarchitech/mini-rack/releases/tag/v2) | PoE switch, access point inside, redesigned power panel. In progress |
 
-**You are looking at v1.** v1 is the build in progress now. It uses a TP-Link TL-SG108 switch, with the access point tied to the back.
+**You are looking at v2.** v2 is the planned upgrade. It adds a PoE switch, moves the access point inside, and has a new power panel. **It isn't finished:** the PoE switch has no mount yet, so use the 1U blank panel over that slot.
 
 ## Safety
 
 **This rack contains mains wiring. A mistake can kill someone or start a fire.** Have someone qualified do the wiring or check it before you plug it in. Unplug the rack at the wall before you open or reach into it. Put a fuse on every 12 V wire. Use this design at your own risk.
 
-> **v1 power panel: known problems.** The back of the mains inlet is open, the cable slot is wide enough for a finger to reach live terminals, and there is no fuse block. v2 redesigns this panel. If you build v1, consider using the v2 power panel from the [v2 release](https://github.com/askcloudarchitech/mini-rack/releases/tag/v2).
+> The v2 power panel adds a covered inlet, a covered mains channel, a cord clamp and a fuse block shelf. These are meant to reduce the risk, but they have not been tested or certified. Print the panel and its covers in a UL94 V-0 filament.
 
 ## Print it
 
@@ -42,7 +42,7 @@ Single parts are in [`print/stl`](print/stl). The files have not been test-slice
 | Drive exhaust | Collar, cable well, lid, hood and 3U plate that duct a 120 mm fan to the drive bay |
 | Case fan plate, 3U | Holds a Noctua NF-A9x14 |
 | Power panel, 1U back | Fused inlet, three keystone ports and a tray for the supply |
-| Zip-tie mount, 1U back | Holds an access point and its PoE injector outside the rack |
+| Access point panel, 1U back | Puts a UniFi AC Mesh inside the rack, with its antennas outside |
 
 ![The back](images/back.jpg)
 

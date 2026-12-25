@@ -3,7 +3,7 @@ part "Power supply panel 1U" {
   material "PETG"
   color "#1c1d20"
   made by print(walls: 4, infill: 25)
-  // Your 1U panel with the inlet, three keystones and power supply tray, rebuilt from its final version.
+  // Inlet, three keystones and supply tray, with a walled mains channel, split cable exits, a cord clamp seat and a fuse shelf. Meant for a flame-retardant (V-0) filament.
   body = import("psu_panel.stl")
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [60, -3, 22], z: [0, -1, 0])

@@ -1,0 +1,48 @@
+partdown 2
+part "Access point panel 1U" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 4, infill: 25)
+  // Fits the spare 1U in place of the blank. The access point lies across the rack behind it,
+  // and its two antennas screw onto RP-SMA extension leads that end in this panel.
+  param body_w: length = 46 in 40..52 "Access point width"
+  param body_y: length = 48 in 44..70 "Panel to access point"
+  param jack_d: length = 6.6 in 6.2..8 "Antenna jack hole"
+  param jack_x: length = 95 in 85..98 "Antenna jacks from the middle"
+  let gap = 0.75
+  let near = body_y - gap
+  let far = body_y + body_w + gap
+  sketch panel_plan on xz(3) { outline = rect(253.5, 43.65, center: [0, 22.225], corner: 2) }
+  panel = extrude(panel_plan, 3, down: true)
+
+  // The shelf. Its ends are open, so the length of the access point doesn't matter.
+  sketch shelf_plan on xy(1.5) { shelf = rect(164, far + 10, center: [0, (far + 10) / 2]) }
+  shelf = extrude(shelf_plan, 3)
+  // Both rims slope at 45 degrees where they face the print bed, so nothing needs supports.
+  sketch near_view on yz(-82) { rim = polygon([[near - 13, 4], [near - 4, 13], [near, 13], [near, 4]]) }
+  near_rim = extrude(near_view, 164)
+  sketch far_view on yz(-82) { rim = polygon([[far - 3, 4], [far + 6, 13], [far + 10, 13], [far + 10, 4]]) }
+  far_rim = extrude(far_view, 164)
+  // Braces between the panel and the shelf.
+  sketch brace_view on yz(-82) { brace = polygon([[0, 3], [0, 38], [34, 4], [34, 3]]) }
+  brace_a = extrude(brace_view, 3)
+  sketch brace_view_b on yz(79) { brace = polygon([[0, 3], [0, 38], [34, 4], [34, 3]]) }
+  brace_b = extrude(brace_view_b, 3)
+
+  // Two straps go through these slots and over the top.
+  sketch strap_plan on xy(20) { slots = repeat(rect(24, 5), at: [[-48, near - 2.5], [48, near - 2.5], [-48, far + 4.5], [48, far + 4.5]]) }
+  strap_slots = cut(strap_plan, depth: 25)
+  // Cooling slots under the access point.
+  sketch vent_plan on xy(6) { slots = repeat(slot(from: [0, -15], to: [0, 15], width: 4), at: grid(count: [15, 1], step: [10, 10], center: [0, (near + far) / 2 - 1])) }
+  vents = cut(vent_plan, depth: 8)
+
+  // Antenna jacks: 2 mm of panel is left here, so the short thread reaches through.
+  sketch jack_plan on xz(4) { holes = repeat(circle(d: jack_d), at: [[-jack_x, 22.225], [jack_x, 22.225]]) }
+  jacks = cut(jack_plan, depth: 6)
+  sketch seat_plan on xz(2) { seats = repeat(circle(d: 15), at: [[-jack_x, 22.225], [jack_x, 22.225]]) }
+  jack_seats = cut(seat_plan, depth: 3)
+  sketch hole_plan on xz(4) { slots = repeat(slot(from: [-1.2, 0], to: [1.2, 0], width: 6.6), at: [[118.25, 6.35], [118.25, 38.1], [-118.25, 6.35], [-118.25, 38.1]]) }
+  rack_slots = cut(hole_plan, depth: 6)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -3, 22.225], z: [0, -1, 0])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "2.5G PoE switch, size to confirm" {
+  material "Steel" (density: 0.00093 g/mm3)
+  color "#26282c"
+  bought
+  designation "Real HD PSW8-25G-UM"
+  // rough: a plain box, using the size given for its managed sister model. Measure the real one before a mount is made.
+  param w: length = 218 in 150..222 "Width"
+  param d: length = 160 in 90..220 "Depth"
+  param h: length = 43.2 in 25..44.4 "Height"
+  sketch plan on xy(0.6) { case = rect(w, d, center: [0, d / 2]) }
+  case = extrude(plan, h)
+  // The mains plug and the bend of its cord, at the back.
+  sketch plug_plan on xy(12) { plug = rect(28, 45, center: [w / 2 - 35, d + 22.5]) }
+  plug = extrude(plug_plan, 20)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

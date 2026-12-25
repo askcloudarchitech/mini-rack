@@ -1,0 +1,10 @@
+partdown 2
+part "Mains channel divider" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 4, infill: 100)
+  // Drops in above the mains wires, so the 12 V wires pass over it. Held down by two legs on the cover.
+  body = import("mains_divider.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [50, 247, 16.5], z: [0, 0, -1])
+}

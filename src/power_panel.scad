@@ -11,27 +11,87 @@ module ksraw(){ob=-ks_open_h/2;rt=ob+ks_rear_h;difference(){translate([-ks_ow/2,
  translate([-ks_w/2,ob,-ks_depth-1])cube([ks_w,ks_rear_h,ks_rear_t+1]);}}
 module ks(){translate([0,ks_shift,-ks_depth])mirror([0,0,1])ksraw();}
 module bosses(){bl=insert_len+1.5;for(s=[-1,1])translate([iec_x+s*pitch/2,pcy,0])difference(){translate([0,0,-bl])cylinder(d=boss_d,h=bl-eps);translate([-s*pitch/2-(iec_cut_w/2+bclr),-iec_cut_h/2-5,-bl-1])cube([iec_cut_w+2*bclr,iec_cut_h+10,bl+2]);}}
-module front(){difference(){translate([-panel_w/2,0,-panel_t])linear_extrude(panel_t)offset(1)offset(-1)square([panel_w,panel_h]);
+module front0(){difference(){translate([-panel_w/2,0,-panel_t])linear_extrude(panel_t)offset(1)offset(-1)square([panel_w,panel_h]);
  for(sx=[-1,1],sy=[-1,1])translate([sx*rack_hole_x,pcy+sy*rack_hole_dy,-panel_t-1])linear_extrude(panel_t+2)hull(){translate([-1.5,0])circle(d=6.5);translate([1.5,0])circle(d=6.5);}
  translate([iec_x-iec_cut_w/2,pcy-iec_cut_h/2,-panel_t-1])cube([iec_cut_w,iec_cut_h,panel_t+2]);
- for(x=ks_x)translate([x-ks_ow/2,pcy+ks_shift-ks_oh/2,-panel_t-1])cube([ks_ow,ks_oh,panel_t+2]);}
+ for(x=ks_x)translate([x-ks_ow/2+.02,pcy+ks_shift-ks_oh/2+.02,-panel_t-1])cube([ks_ow-.04,ks_oh-.04,panel_t+2]);}
  for(x=ks_x)translate([x,pcy,0])ks();bosses();}
-module tray(){difference(){union(){translate([tx0,floor_y0,ze])cube([tw,floor_t,tl+eps]);for(x=[tx0,ix1])translate([x,floor_y0,ze])cube([wall_t,wtop-floor_y0,tl+eps]);
- translate([tx0,floor_y0,ze])cube([tw,wtop-floor_y0,endw]);
- translate([ix0,ft,-panel_t])rotate([0,90,0])linear_extrude(iw)polygon([[0,0],[0,fil],[fil,0]]);
- for(s=[0,1])translate([s==0?ix0:ix1,ft,-panel_t])rotate([-90,0,0])linear_extrude(psu_h-2)polygon([[0,0],[(s==0?1:-1)*fil,0],[0,fil]]);
- translate([tx0,ptop+.2,-panel_t-10])cube([tw,3,10+eps]);for(x=[tx0,ix1])translate([x,wtop-eps,-panel_t-10])cube([wall_t,ptop+.2-wtop+2*eps,10+eps]);
- for(x=[ix0,ix1-8])translate([x,ft-eps,z1-3])cube([8,stop_h,3]);for(x=[ix0,ix1-boss])translate([x,ft-eps,ze+endw-eps])cube([boss,psu_h+eps,boss]);}
- for(x=[ix0+boss/2,ix1-boss/2])translate([x,ptop-14,ze+endw+boss/2])rotate([-90,0,0])cylinder(d=2.6,h=15);
- for(zf=[32.5,182.5],s=[0,1])translate([s==0?tx0:txr,ft+12.5,z0-zf])rotate([0,(s==0?1:-1)*90,0]){translate([0,0,-1])cylinder(d=4.5,h=wall_t+2);translate([0,0,-eps])cylinder(d1=8.6,d2=4.5,h=2.05);translate([0,0,-1])cylinder(d=8.6,h=1);}
- translate([ix0+slotm,wtop-slotd,ze-1])cube([iw-2*slotm,slotd+5,endw+2]);
- for(f=[.3,.7])translate([tx0-1,floor_y0-eps,z0-f*psu_len-tie_w/2])cube([tw+2,tie_g,tie_w]);
- for(i=[0:floor((psu_len-20)/9)-1]){zc=z0-10-i*9-4.5;if(min(abs(zc-(z0-.3*psu_len)),abs(zc-(z0-.7*psu_len)))>=tie_w)translate([ix0+10,floor_y0-1,zc-2])cube([iw-20,floor_t+2,4]);}}}
-module lid(){zf=z1+lid_o;difference(){union(){translate([tx0,ptop,ze])cube([tw,lid_t,zf-ze]);translate([ix0+slotm+.4,ptop-3,ze+endw+.3])cube([iw-2*slotm-.8,3+eps,2]);}
- a=ze+endw+boss+2;for(i=[0:floor((zf-3-a)/5)-1])translate([ix0+4,ptop-1,a+i*5])cube([iw-8,lid_t+2,2.5]);
- for(x=[ix0+boss/2,ix1-boss/2])translate([x,ptop-1,ze+endw+boss/2])rotate([-90,0,0]){cylinder(d=3.4,h=lid_t+2);translate([0,0,1+lid_t-1.6])cylinder(d1=3.4,d2=6.4,h=1.6+eps);}}}
-// rack axes: x right as seen from its own front, y into the rack from the rail face, z up from the U
+
+// ---- v2: covered inlet, covered mains channel, split cable exits, cord clamp, fuse shelf ----
+// rack axes: x right seen from its own front, y into the rack, z up
+zf=3.895; zb=.895; zt=33.895; tpl=2.4;       // floor top, floor bottom, wall top, cover thickness
+TL=-10.8; TR=110; IL=-8.3; IR=107.5;         // tray outer / inner sides
+pe=224;                                      // terminal end of the supply
+s0=241; s1=243; r1=254; ye=256.5;            // separator, mains channel, end wall
+gx=-33.3; gi=-31;                            // mains trough, outer and inner face
+bx0=-51; bxi=-48.7; bye=74.3; bz=41.2;       // inlet box
+zd=16.5; cy=248.5; cz=10;                    // divider underside, cord axis
+shx=-108; shy=260.5;
+dc=[35,50,65];
+module B(x0,x1,y0,y1,z0,z1){translate([x0,y0,z0])cube([x1-x0,y1-y0,z1-z0]);}
+module pil(x,y,z0,z1,d=2.6){translate([x,y,z0])cylinder(d=d,h=z1-z0,$fn=24);}
+// post whose lower side in the print (toward the panel) slopes at 45 degrees
+module post(x0,x1,y0,y1,z0,z1){hull(){B(x0,x1,y0,y1,z0,z1);B(gx-.01,gx,y0-8,y1,z0,z1);}}
+P=[[-37.3,90],[-37.3,155],[-37.3,222]]; PR=[103.5,250];
+Q=[[-44.7,68],[-55,64],[-54.7,20]];
+module panel(){difference(){union(){
+  rk()front0();
+  B(shx,TR,-eps,ye,zb,zf); B(shx,gx+.1,ye-1,shy,zb,zf);          // floor and shelf
+  B(shx,shx+2.5,-eps,shy,zf-.1,zf+7);
+  B(TL,IL,-eps,ye,zf-.1,zt); B(IR,TR,-eps,ye,zf-.1,zt);         // tray sides
+  B(TL,IL,-eps,bye,zt-.1,bz);                                      // inlet box
+  B(bx0,bxi,-eps,bye,zf-.1,bz); B(bx0,gi,bye-2.3,bye,zf-.1,bz);
+  B(gx,gi,bye-1,ye,zf-.1,zt);                                      // mains trough
+  B(gx,TR,r1,ye,zf-.1,zt);                                         // end wall
+  B(34,65,s0,s1,zf-.1,zd);                                         // separator
+  B(IL,IR,r1-1.5,r1+.1,zd-2,zd);                                   // ledges for the divider
+  B(TL,TR,-eps,10,33.895+.2,33.895+3.2); for(x=[TL,IR])B(x,x+2.5,-eps,10,zt-.1,34.2);
+  for(x=[IL,IR-8])B(x,x+8,pe,pe+3,zf-.1,zf+4);                     // stops behind the supply
+  for(p=P)post(p[0]-4,gx+.1,p[1]-4,p[1]+4,zf-.1,zt);
+  B(PR[0]-4,IR+.1,PR[1]-4,r1+.1,zf-.1,zt);
+  B(bxi-.1,-40.7,64,bye-1,zf-.1,bz);
+  hull(){B(-59,bx0+.1,60,68,zf-.1,bz);B(bx0,bx0+.1,52,68,zf-.1,bz);}
+  hull(){B(-58.7,bx0+.1,16,24,36,bz);B(bx0,bx0+.1,8,24,36,bz);}
+  // cord clamp seat
+  hull(){B(gx-17,gx-3,cy-12,cy+12,zf-.1,9.6);B(gx-17,gx-3,cy-18,cy+12,zf-.1,zf);}
+ }
+  for(s=[-1,1])translate([-26+s*18,insert_len-2.5+.0,.395+pcy])rotate([90,0,0])cylinder(d=insert_d,h=insert_len+1.5);
+  // supply screws: two on the right, one on the left through the trough
+  for(y=[41.5,191.5])translate([TR,y,zf+12.5])rotate([0,-90,0]){translate([0,0,-1])cylinder(d=4.5,h=5);translate([0,0,-eps])cylinder(d1=8.6,d2=4.5,h=2.05);}
+  translate([TL,191.5,zf+12.5])rotate([0,90,0]){translate([0,0,-1])cylinder(d=4.5,h=5);translate([0,0,-eps])cylinder(d1=8.6,d2=4.5,h=2.05);}
+  translate([gx-1,191.5,zf+12.5])rotate([0,90,0])cylinder(d=7,h=5);
+  // mains passes from the trough into the channel, under the divider only
+  B(TL-1,IL+1,s1,r1,zf,zd-2.2);
+  // divider sits in the side walls' height; 12 V slots above it
+  for(x=dc)B(x-4,x+4,r1-1,ye+1,19,zt+1);
+  for(x=[-2:6:26],k=[0])B(x,x+3,r1-1,ye+1,20.5,31); for(x=[72:6:97])B(x,x+3,r1-1,ye+1,20.5,31);
+  B(gx-1,gi+1,cy-4.4,cy+4.4,cz-4.4,zt+1);                          // cord slot
+  translate([gx-20,cy,cz])rotate([0,90,0])cylinder(d=8.4,h=18);
+  for(s=[-1,1])pil(gx-10,cy+s*8.5,1.6,12);
+  for(p=P)pil(p[0],p[1],zt-14,zt+1); pil(PR[0],PR[1],zt-14,zt+1);
+  pil(Q[0][0],Q[0][1],bz-14,bz+1); pil(Q[1][0],Q[1][1],bz-14,bz+1); pil(Q[2][0],Q[2][1],35,bz+1);
+  // cooling under the supply, and slots for the fuse block or straps
+  for(i=[0:21]){y=18+i*9; B(2,97,y,y+4,0,zf+1);}
+  for(i=[0:11],x=[-101,-71]){y=84+i*12; hull(){pil(x,y,0,zf+1,4.5);pil(x+24,y,0,zf+1,4.5);}}
+}}
+module scr(x,y,z){pil(x,y,z-1,z+tpl+1,3.4); translate([x,y,z+tpl-1.6])cylinder(d1=3.4,d2=6.4,h=1.61,$fn=32);}
+module tlid(){difference(){union(){
+  B(gx,TR,206,ye,zt,zt+tpl); B(gx,TL,bye+.4,206.1,zt,zt+tpl); B(gi+.3,TL-.2,69,bye+1,zt,zt+tpl);
+  for(p=P)B(p[0]-4,gx+.1,p[1]-4,p[1]+4,zt,zt+tpl);
+  for(x=dc)B(x-3.7,x+3.7,r1+.2,ye,27,zt+.1);
+  B(gx,gi-.1,cy-4.1,cy+4.1,cz+4.4,zt+.1);
+  for(x=[22,78])B(x,x+6,s1+2,s1+5,zd+2.2,zt+.1);
+ }
+  for(p=P)scr(p[0],p[1],zt); scr(PR[0],PR[1],zt);
+  for(i=[0:5]){y=209+i*5; B(IL+5,IR-6,y,y+2.5,zt-1,zt+4);}
+}}
+module icov(){difference(){union(){
+  B(bx0,IL,.4,bye,bz,bz+tpl); B(-59,bx0+.1,60,68,bz,bz+tpl); B(-58.7,bx0+.1,16,24,bz,bz+tpl);
+  B(gi+.3,TL-.3,bye-2.3,bye,zt+tpl+.2,bz+.1);
+ } for(q=Q)scr(q[0],q[1],bz);
+ for(i=[0:6])B(-38,-16,14+i*6,16.5+i*6,bz-1,bz+4);
+}}
+module divider(){difference(){B(IL+.25,IR-.25,s0,r1-.25,zd,zd+2);B(PR[0]-4.3,IR,PR[1]-4.3,r1,zd-1,zd+3);}}
+module bar(){difference(){B(gx-16,gx-4,cy-12,cy+12,11.3,17.3);translate([gx-20,cy,9.4])rotate([0,90,0])cylinder(d=8.4,h=18,$fn=48);for(s=[-1,1])pil(gx-10,cy+s*8.5,10,18,3.4);}}
+if(part=="panel")panel(); if(part=="tlid")tlid(); if(part=="icov")icov(); if(part=="divider")divider(); if(part=="bar")bar();
 module rk(){translate([0,-panel_t,.395])multmatrix([[1,0,0,0],[0,0,-1,0],[0,1,0,0]])children();}
-if(part=="panel")rk()difference(){union(){front();tray();}for(s=[-1,1])translate([iec_x+s*pitch/2,pcy,-insert_len-.5])cylinder(d=insert_d,h=insert_len+1);}
-if(part=="lid")rk()lid();
-if(part=="psu")rk()translate([ix0+psu_clr,ft,z1])cube([psu_w,psu_h,psu_len]);

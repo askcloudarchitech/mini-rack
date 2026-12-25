@@ -1,0 +1,18 @@
+partdown 2
+part "UniFi AC Mesh" {
+  material "ABS"
+  color "#f3f3f1"
+  bought
+  designation "UAP-AC-M, body only"
+  // rough: 46 x 34.4 mm is from the datasheet. The body length is judged from a photo.
+  param length_guess: length = 185 in 140..210 "Body length"
+  sketch plan on xy(4.6) { outline = rect(length_guess, 46, center: [0, 71], corner: 22) }
+  body = extrude(plan, 34.4)
+  soft = fillet(edges(body.top) + edges(body.bottom), 6)
+  // Room for the two antenna leads at one end and the network cable at the other.
+  sketch lead_plan on yz(length_guess / 2 - 2) { leads = repeat(circle(d: 9), at: [[59, 21.8], [83, 21.8]]) }
+  leads = extrude(lead_plan, 27)
+  sketch cable_plan on yz(-length_guess / 2 + 2) { cable = circle(d: 13, center: [71, 21.8]) }
+  cable = extrude(cable_plan, 32, down: true)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
