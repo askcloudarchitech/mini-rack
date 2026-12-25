@@ -38,6 +38,7 @@ Single parts are in [`print/stl`](print/stl). The files have not been test-slice
 | Top, bottom and side covers | Pin onto the bars, with vents beside the electronics |
 | Handles | Sit over the top depth bars |
 | Mini-ITX tray, 2U | Motherboard tray with a front I/O cutout |
+| USB hub mount, 1U | Holds an Ejay USB hub at the front |
 | Barrel jack keystone | Puts a 5.5 x 2.1 mm panel jack (10.75 mm thread) in a keystone port |
 | Drive exhaust | Collar, cable well, lid, hood and 3U plate that duct a 120 mm fan to the drive bay |
 | Case fan plate, 3U | Holds a Noctua NF-A9x14 |
@@ -50,6 +51,7 @@ Single parts are in [`print/stl`](print/stl). The files have not been test-slice
 
 - `design/project` holds the 3D model as text files, for Claude's 3D Builds. Downloaded parts are left out, so there are gaps where they go.
 - `src/power_panel.scad` is the power panel in OpenSCAD.
+- `src/usb-hub-mount.step` is the USB hub mount.
 
 The rack measures 345 mm from front rail to back rail.
 
@@ -63,7 +65,6 @@ These parts are used in the rack but are not in this repository. Get them from t
 | Patch panel and labels: Customizable 10" Keystone Panel, 12 ports | See its page | [MakerWorld](https://makerworld.com/en/models/2964908) |
 | Mini PC mount: made with 10in Server Rack Mount Generator | StanDaMan | [MakerWorld](https://makerworld.com/en/models/3331930) |
 | Six-drive 2U bay, drive sleds and SATA bars | To be added | To be added |
-| USB hub mount, 1U | To be added | To be added |
 
 HomeRacker is by [KellerLab](https://makerworld.com/en/@kellerlab), and its models are licensed under CC BY-SA 4.0. The bars, connectors, feet, lock pins, adapters and end covers here were generated from its files. The covers, handles and LED clips were made to fit them. HomeRacker is an unregistered trademark of Patrick Poetz. This project is not affiliated with it.
 

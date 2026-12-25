@@ -56,6 +56,7 @@ File: [`print/3-server-u-parts.3mf`](../print/3-server-u-parts.3mf)
 | Done | Part | Count | Plate |
 |---|---|---|---|
 | [ ] | Mini-ITX tray 2U | 1 | 1 |
+| [ ] | USB hub mount | 1 | 2 |
 | [ ] | Barrel jack keystone | 1 | 2 |
 | [ ] | 3U plate for the NF-F12 | 1 | 3 |
 | [ ] | 3U case fan plate for the NF-A9x14 | 1 | 3 |
