@@ -27,7 +27,7 @@ Three Bambu Studio projects, laid out for a Bambu Lab H2D (the largest covers ar
 
 Single parts are in [`print/stl`](print/stl). The files have not been test-sliced, and not every part has been printed yet, so check the fit with one piece before you print a full plate. The two top depth bars carry the handles: print them solid.
 
-- [Parts list](docs/parts-list.md)
+- [Parts list](docs/parts-list.md), with Amazon links for the bought hardware (paid affiliate links)
 - [Build steps](docs/build-steps.md)
 
 ## What was designed for this rack
