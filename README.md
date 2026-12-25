@@ -6,8 +6,8 @@ A 10-inch, 3D-printed server rack for a six-drive NAS, a mini PC, a network swit
 
 | Version | What it is |
 |---|---|
-| [v1](https://github.com/askcloudarchitech/mini-rack/releases/tag/v1) | TL-SG108 switch, access point tied to the back, original power panel |
-| [v2](https://github.com/askcloudarchitech/mini-rack/releases/tag/v2) | PoE switch, access point inside, redesigned power panel. In progress |
+| [v1](https://github.com/askcloudarchitech/mini-rack/tree/v1) | TL-SG108 switch, access point tied to the back, original power panel |
+| [v2](https://github.com/askcloudarchitech/mini-rack/tree/v2) | PoE switch, access point inside, redesigned power panel. In progress |
 
 **You are looking at v1.** v1 is the build in progress now. It uses a TP-Link TL-SG108 switch, with the access point tied to the back.
 
@@ -15,7 +15,7 @@ A 10-inch, 3D-printed server rack for a six-drive NAS, a mini PC, a network swit
 
 **This rack contains mains wiring. A mistake can kill someone or start a fire.** Have someone qualified do the wiring or check it before you plug it in. Unplug the rack at the wall before you open or reach into it. Put a fuse on every 12 V wire. Use this design at your own risk.
 
-> **v1 power panel: known problems.** The back of the mains inlet is open, the cable slot is wide enough for a finger to reach live terminals, and there is no fuse block. v2 redesigns this panel. If you build v1, consider using the v2 power panel from the [v2 release](https://github.com/askcloudarchitech/mini-rack/releases/tag/v2).
+> **v1 power panel: known problems.** The back of the mains inlet is open, the cable slot is wide enough for a finger to reach live terminals, and there is no fuse block. v2 redesigns this panel. If you build v1, consider using the v2 power panel from the [v2 branch](https://github.com/askcloudarchitech/mini-rack/tree/v2).
 
 ## Print it
 
