@@ -29,6 +29,7 @@ File: [`print/1-homeracker-parts.3mf`](../print/1-homeracker-parts.3mf)
 | [ ] | Adapter 3U right | 2 | 6 |
 | [ ] | End cover top 3U | 2 | 6 |
 | [ ] | End cover top 2U | 3 | 6 |
+| [ ] | End cover top 2U, trimmed | 1 | 6 |
 | [ ] | End cover top 1U | 2 | 6 |
 | [ ] | End cover bottom | 8 | 7 |
 

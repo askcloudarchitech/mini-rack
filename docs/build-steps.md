@@ -24,7 +24,7 @@ Do this while the frame is still empty. Pin the cover down into the depth bars a
 
 ## 6. Fit the front adapters
 
-Four 2U sets. First put in the cage nuts, then slide the end covers into the adapters from behind. Push each set onto the posts and pin it through the side: two pins per adapter. Arrow up. Leave the top end cover off the top set, because the mini PC mount is slightly taller than 1U.
+Four 2U sets. First put in the cage nuts, then slide the end covers into the adapters from behind. Push each set onto the posts and pin it through the side: two pins per adapter. Arrow up. The trimmed end cover goes at the very top, because the mini PC mount is slightly taller than 1U.
 
 ## 7. Fit the back adapters
 
