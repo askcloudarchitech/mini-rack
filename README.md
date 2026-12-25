@@ -64,7 +64,7 @@ These parts are used in the rack but are not in this repository. Get them from t
 | Switch mount: TP-Link 8 Port Switch (TL-SG108) 10 in Rack Mount | FadyFaheem | [MakerWorld](https://makerworld.com/en/models/1765496-tp-link-8-port-switch-tl-sg108-10-in-rack-mount) |
 | Patch panel and labels: Customizable 10" Keystone Panel, 12 ports | See its page | [MakerWorld](https://makerworld.com/en/models/2964908) |
 | Mini PC mount: made with 10in Server Rack Mount Generator | StanDaMan | [MakerWorld](https://makerworld.com/en/models/3331930) |
-| Six-drive 2U bay, drive sleds and SATA bars | To be added | To be added |
+| Drive bay and its SATA bars: 10" Rack 2U 6-Bay 3.5" HDD Bay - Huawei V3 Trays (CC BY-NC-ND 4.0) | Texion | [MakerWorld](https://makerworld.com/en/models/3283954-10-rack-2u-6-bay-3-5-hdd-bay-huawei-v3-trays) |
 
 HomeRacker is by [KellerLab](https://makerworld.com/en/@kellerlab), and its models are licensed under CC BY-SA 4.0. The bars, connectors, feet, lock pins, adapters and end covers here were generated from its files. The covers, handles and LED clips were made to fit them. HomeRacker is an unregistered trademark of Patrick Poetz. This project is not affiliated with it.
 
