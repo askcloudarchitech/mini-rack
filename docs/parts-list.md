@@ -58,6 +58,8 @@ File: [`print/3-server-u-parts.3mf`](../print/3-server-u-parts.3mf)
 | [ ] | Mini-ITX tray 2U | 1 | 1 |
 | [ ] | USB hub mount | 1 | 2 |
 | [ ] | Barrel jack keystone | 1 | 2 |
+| [ ] | Barrel jack lock clip | 2 | 2 |
+| [ ] | Keystone blank | 6 | 2 |
 | [ ] | 3U plate for the NF-F12 | 1 | 3 |
 | [ ] | 3U case fan plate for the NF-A9x14 | 1 | 3 |
 | [ ] | Bay collar, open bottom | 1 | 4 |
@@ -95,7 +97,7 @@ Product links are examples that match the listed size, not parts that have all b
 | M3 x 8 screws | 2 | For the cable lid. | [M3 screw kit](https://www.amazon.com/dp/B0C8M4WK8D?tag=askcloudar07f-20) |
 | M4 x 5 flat-head screws | 4 | For the sides of the power supply. Longer ones could reach the electronics. | [M4 x 5 flat head, 50 pack](https://www.amazon.com/dp/B08WHTQ7SJ?tag=askcloudar07f-20) |
 | Fused C14 inlet | 1 | Rated 10 A or more, with a fuse of 10 A or less. With M3 heat-set inserts and screws, 36 mm apart. The starred one was bought for this build. Fit a fuse of 10 A or less, whatever comes with it. Its wires must be 16 AWG or thicker and reach the supply. For any other inlet, check for 36 mm between the screw holes and a 27.7 x 31.4 mm cutout. | ★ [FILSHU fused C14 inlet with wires, 2 pack](https://www.amazon.com/dp/B081ZFHRGW?tag=askcloudar07f-20) |
-| Keystone jacks | 14 | Three for the power supply panel, and up to 11 for the patch panel. The barrel jack takes one port. | ★ [Sokqovt Cat6 keystone couplers, 24 pack](https://www.amazon.com/dp/B0D22R75VC?tag=askcloudar07f-20) |
+| Keystone jacks | 8 | Three for the power supply panel and five for the patch panel. The barrel jack takes one port and six have blanks. Swap a blank for a jack when you need more. | ★ [Sokqovt Cat6 keystone couplers, 24 pack](https://www.amazon.com/dp/B0D22R75VC?tag=askcloudar07f-20) |
 | Two-core wire, 22 AWG | 1 | Stranded red and black pair. Cut one 350 mm, two 300 mm, two 130 mm and two 110 mm: about 1.5 m, so buy 2 m. | [BNTECHGO 22 AWG red and black, 25 ft](https://www.amazon.com/dp/B077XBWX8V?tag=askcloudar07f-20) |
 | M3 heat-set inserts | 6 | Two for the inlet, up to 10 mm long. Four for the Mini-ITX standoffs, up to 8.6 mm long. Check the size: the inlet holes are 3.75 mm, so buy inserts made for a hole about that wide. | [Search](https://www.amazon.com/s?k=M3+heat+set+inserts+4.2mm+OD&tag=askcloudar07f-20) |
 | Barrel lead, 5.5 x 2.1 mm, male to male | 1 | 18 AWG, about 30 cm, from the patch panel to the mini PC. The mini PC in this build takes 5.5 x 2.1 mm at 12 V. Check yours. | [GGIPOWY 18 AWG, 1 ft, 3 pack](https://www.amazon.com/dp/B0FKS4FRYL?tag=askcloudar07f-20) |
