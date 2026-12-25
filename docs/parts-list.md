@@ -103,6 +103,8 @@ See [Credits](../README.md#credits-and-downloaded-parts).
 | Mains wire, 16 AWG or thicker | 1 | Stranded, 300 V or more, in three colors. About 40 cm of each, from inlet to supply. |
 | 12 V wire, 10 AWG | 1 | Red and black, for the short run from the supply to the fuse block. |
 | Flame-retardant filament, V-0 | 1 | For the power supply panel, its covers and the divider. About 400 g. |
+| Huawei V3 3.5 inch drive trays | 6 | For the drive bay. Links are on its MakerWorld page |
+| SATA 7+15 pin extension adapters, male to female | 6 | For the drive bay. Its page also lists the screws and nuts |
 | 12 V COB LED strip, 8 mm wide, up to 2.2 mm thick | 1.5 m | Seven pieces: four 225 mm, two 190 mm, one 210 mm |
 | Mean Well LRS-200-12 or LRS-350-12 | 1 | Size it for your own drives and boards |
 | Noctua NF-F12 (5 V) and NF-A9x14 (12 V) | 1 each | The voltages differ, so label the leads |
