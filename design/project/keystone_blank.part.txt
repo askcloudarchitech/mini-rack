@@ -1,0 +1,17 @@
+partdown 2
+part "Keystone blank" {
+  material "PETG"
+  color "#2b4a39"
+  made by print(walls: 4, infill: 100, supports: false)
+  // Fills an unused port in the patch panel or the power supply panel. Hook the bottom in from behind, then push the
+  // top in until it clicks. Press the tail down to take it out. It prints lying on its side, so the spring bends along its layers.
+  // Heights are from the bottom edge of the patch panel; y is 0 at the back of its 2 mm front lip.
+  param width: length = 14.3 in 14..14.6 "Blank width"
+  sketch side_view on yz(-width / 2) {
+    // The latch hangs on a tall leaf behind the plate, so it can flex far enough for a deep catch.
+    outline = polygon([[-2, 4.12], [-0.4, 4.12], [-0.4, 2.75], [6, 2.75], [6, 4], [2.3, 4], [2.3, 21.1], [12.5, 21.1], [12.5, 22.2], [6.05, 22.2], [6.05, 24.3], [5.6, 24.3], [2.6, 22.2], [1.2, 22.2], [1.2, 6], [0.7, 6], [0.7, 22], [-0.4, 22], [-0.4, 20.2], [-2, 20.2]])
+  }
+  body = extrude(side_view, width)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-width / 2, 0, 0], z: [-1, 0, 0])
+}

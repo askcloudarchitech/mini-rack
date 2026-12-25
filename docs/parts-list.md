@@ -58,6 +58,8 @@ File: [`print/3-server-u-parts.3mf`](../print/3-server-u-parts.3mf)
 | [ ] | Mini-ITX tray 2U | 1 | 1 |
 | [ ] | USB hub mount | 1 | 2 |
 | [ ] | Barrel jack keystone | 1 | 2 |
+| [ ] | Barrel jack lock clip | 2 | 2 |
+| [ ] | Keystone blank | 6 | 2 |
 | [ ] | 3U plate for the NF-F12 | 1 | 3 |
 | [ ] | 3U case fan plate for the NF-A9x14 | 1 | 3 |
 | [ ] | Bay collar, open bottom | 1 | 4 |
@@ -99,7 +101,7 @@ Product links are examples that match the listed size, not parts that have all b
 | M3 x 8 screws | 2 | For the cable lid. | [M3 screw kit](https://www.amazon.com/dp/B0C8M4WK8D?tag=askcloudar07f-20) |
 | M4 x 5 flat-head screws | 3 | For the sides of the power supply. Longer ones could reach the electronics. | [M4 x 5 flat head, 50 pack](https://www.amazon.com/dp/B08WHTQ7SJ?tag=askcloudar07f-20) |
 | Fused C14 inlet | 1 | Rated 10 A or more, with a fuse of 10 A or less. With M3 heat-set inserts and screws, 36 mm apart. The starred one was bought for this build. Fit a fuse of 10 A or less, whatever comes with it. Its wires must be 16 AWG or thicker and reach the supply. For any other inlet, check for 36 mm between the screw holes and a 27.7 x 31.4 mm cutout. | ★ [FILSHU fused C14 inlet with wires, 2 pack](https://www.amazon.com/dp/B081ZFHRGW?tag=askcloudar07f-20) |
-| Keystone jacks | 14 | Three for the power supply panel, and up to 11 for the patch panel. The barrel jack takes one port. | ★ [Sokqovt Cat6 keystone couplers, 24 pack](https://www.amazon.com/dp/B0D22R75VC?tag=askcloudar07f-20) |
+| Keystone jacks | 8 | Three for the power supply panel and five for the patch panel. The barrel jack takes one port and six have blanks. Swap a blank for a jack when you need more. | ★ [Sokqovt Cat6 keystone couplers, 24 pack](https://www.amazon.com/dp/B0D22R75VC?tag=askcloudar07f-20) |
 | RP-SMA extension leads | 2 | RP-SMA male to RP-SMA female bulkhead with nut and washer, about 30 cm (12 in). Not plain SMA. | [Bingfu RP-SMA bulkhead, 12 in, 2 pack](https://www.amazon.com/dp/B07MT3VZXZ?tag=askcloudar07f-20) |
 | Hook-and-loop straps | 2 | Up to 20 mm wide and at least 25 cm long, for the access point. | [Search](https://www.amazon.com/s?k=hook+and+loop+cable+straps+20mm+x+300mm&tag=askcloudar07f-20) |
 | Two-core wire, 22 AWG | 1 | To link the seven light strips. About 2 m. | [BNTECHGO 22 AWG red and black, 25 ft](https://www.amazon.com/dp/B077XBWX8V?tag=askcloudar07f-20) |

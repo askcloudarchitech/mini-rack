@@ -39,7 +39,8 @@ Single parts are in [`print/stl`](print/stl). The files have not been test-slice
 | Handles | Sit over the top depth bars |
 | Mini-ITX tray, 2U | Motherboard tray with a front I/O cutout |
 | USB hub mount, 1U | Holds an Ejay USB hub at the front |
-| Barrel jack keystone | Puts a 5.5 x 2.1 mm panel jack (10.75 mm thread) in a keystone port |
+| Barrel jack keystone | Puts a 5.5 x 2.1 mm panel jack (10.75 mm thread) in a keystone port. A separate lock clip behind it takes the push when you plug in |
+| Keystone blank | Fills an unused keystone port and clicks in from behind |
 | Drive tray fronts | A front plate and pull handle for each drive, with no latch or springs. They screw onto printed Huawei-style tray rails |
 | Drive exhaust | Collar, cable well, lid, hood and 3U plate that duct a 120 mm fan to the drive bay |
 | Case fan plate, 3U | Holds a Noctua NF-A9x14 |

@@ -60,7 +60,7 @@ Bolt it to the slots in the shelf with M4 screws and nuts, or strap it down. Run
 
 ## 15. Snap the labels into the patch panel
 
-Do this on the bench. Slip a paper label behind each holder, then press its two legs into the slots above the port. Push the barrel jack through its insert from the front and tighten the nut behind. Turn the jack and nut together until two flats of the nut stand upright, or it will not enter the port. Then clip it into port 1 from the back, bottom edge first, and the network jacks into the rest.
+Do this on the bench. Slip a paper label behind each holder, then press its two legs into the slots above the port. Push the barrel jack through its insert from the front and tighten the nut behind. Turn the jack and nut together until two flats of the nut stand upright, or it will not enter the port. Put the insert in port 1 from behind, let it drop, then pull it forward. Squeeze the lock clip's two tabs, tuck its bottom edge in behind the insert, push the top in and let go. The six blanks go in from behind, bottom edge first, until they click. The network jacks clip into the other five.
 
 ## 16. Mount the rest of the gear
 
