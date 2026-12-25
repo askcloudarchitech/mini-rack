@@ -1,0 +1,11 @@
+partdown 2
+part "Connector 3D3W, on hand" {
+  material "PETG"
+  color "#55585d"
+  bought
+  designation "Reuse from the rack you have"
+  // Exported from the HomeRacker repository, so its shape matches the printed part.
+  body = import("connector_3d3w.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-8.1, -8.1, 0], z: [-1, -1, 0])
+}

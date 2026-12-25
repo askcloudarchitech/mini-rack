@@ -1,0 +1,10 @@
+partdown 2
+part "Power supply terminal lid" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 3, infill: 25)
+  // The vented terminal cover, reaching 18 mm over the supply.
+  body = import("psu_lid.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [50, 225, 36.3], z: [0, 0, 1])
+}

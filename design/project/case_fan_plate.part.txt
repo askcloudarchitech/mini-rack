@@ -1,0 +1,45 @@
+partdown 2
+part "3U case fan plate for the NF-A9x14" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "ASA"
+
+  param plate_w: length = 250 in 220..254 "Plate width"
+  param plate_t: length = 4 in 3..6 "Plate thickness"
+  param hole_c: length = 236.5 in 230..242 "Rack hole spacing, side to side"
+  param fan_z: length = 22.2 in 5..40 "Fan height"
+  // why: a 92 mm fan is taller than a 2U plate (88.1 mm), so this is 3U.
+  let u = 44.45
+  let rack_units = 3
+  let base = -44.45
+  let high = rack_units * u - 0.8
+
+  // Drawn with its inner face at y = 0. The bottom edge lines up with the bottom of the bay's 2U.
+  sketch panel_plan on xz { panel = rect(plate_w, high, center: [0, base + rack_units * u / 2], corner: 3) }
+  panel = extrude(panel_plan, plate_t, down: true)
+
+  // Rack holes at the standard spots in each U, slotted sideways like the bay's.
+  let rows = [6.35, 38.1, 50.8, 82.55, 95.25, 127]
+  sketch rack_plan on xz {
+    one = slot(from: [-1, 0], to: [1, 0], width: 6.6)
+    right_side = repeat(one, at: [[hole_c / 2, base + rows[0]], [hole_c / 2, base + rows[1]], [hole_c / 2, base + rows[2]], [hole_c / 2, base + rows[3]], [hole_c / 2, base + rows[4]], [hole_c / 2, base + rows[5]]])
+    slots = right_side + mirror(right_side, across: y)
+  }
+  rack_slots = cut(rack_plan)
+
+  // Honeycomb finger guard, to match the bay.
+  sketch grille_plan on xz {
+    disc = circle(d: 87, center: [0, fan_z])
+    cells = disc & repeat(ngon(6, across: 10, turn: 30 deg), at: spread(circle(d: 100, center: [0, fan_z]), step: 11.4, stagger: true))
+  }
+  grille = cut(grille_plan)
+
+  // The four fan screws, with their heads sunk 1.5 mm.
+  let m = 41.25
+  fan_screws = hole(panel.end, at: [[m, 0, fan_z + m], [m, 0, fan_z - m], [-m, 0, fan_z + m], [-m, 0, fan_z - m]], d: 4.6, counterbore_d: 9.5, counterbore_depth: 1.5)
+
+  frame seat = place(origin: [0, 0, fan_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(panel.end, at: [0, 0])
+}

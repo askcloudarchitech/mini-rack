@@ -1,0 +1,11 @@
+partdown 2
+part "Mini-ITX tray 2U" {
+  material "PETG"
+  color "#2b4a39"
+  bought
+  designation "Already printed: Mini-ITX tray"
+  // Your Mini-ITX tray with the port cutouts, rebuilt from its final sizes.
+  body = import("mini_itx_tray.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -3, 44.8], z: [0, -1, 0])
+}

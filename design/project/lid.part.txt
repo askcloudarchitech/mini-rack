@@ -1,0 +1,28 @@
+partdown 2
+part "Cable lid" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "ASA"
+
+  param slot_end: length = 52 in 44..70 "Back edge of the cable slot"
+  param slot_d: length = 14 in 6..24 "Cable slot depth"
+  param slot_w: length = 40 in 20..40 "Cable slot width"
+
+  // why: half a millimetre front and back lets the lid tilt in under the bay.
+  // The plate drops into the collar's open top, with a slot behind each stack of connectors.
+  sketch plate_plan on xy(41.7) {
+    slots = rect(slot_w, 2 * slot_d, center: [-33, slot_end], corner: 3) + rect(slot_w, 2 * slot_d, center: [71, slot_end], corner: 3)
+    plate = polygon([[-99.6, 0.5], [99.6, 0.5], [99.6, slot_end - 0.5], [-99.6, slot_end - 0.5]]) - slots
+  }
+  plate = extrude(plate_plan, 2.5)
+
+  // A 45 degree tongue tucks under the bay's top edge.
+  sketch tongue_plan on yz { wedge = polygon([[-3, 38.7], [0.2, 41.9], [9, 41.9], [5.8, 38.7]]) }
+  tongue_a = extrude(tongue_plan, 80, from: -90.5)
+  tongue_b = extrude(tongue_plan, 80, from: 10.5)
+  screws = hole(plate.top, at: [[96, slot_end - 11], [-96, slot_end - 11]], d: 3.4)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

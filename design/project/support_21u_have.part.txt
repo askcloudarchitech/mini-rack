@@ -1,0 +1,11 @@
+partdown 2
+part "Support 21 units, on hand" {
+  material "PETG"
+  color "#55585d"
+  bought
+  designation "Reuse from the rack you have"
+  // Exported from the HomeRacker repository, so its shape matches the printed part.
+  body = import("support_21u.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -7.5], z: [0, 0, -1])
+}

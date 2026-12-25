@@ -1,0 +1,31 @@
+partdown 2
+part "Top handle" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 8, infill: 60)
+  // Each foot straddles a top depth bar, with two lock pins through it from side to side.
+  // The feet sit close to the corners, so the bars bend as little as possible.
+  // Lifting loads the pins across their width, so nothing depends on pins that could pull out.
+  param grip_z: length = 40 in 34..60 "Finger room above the bar"
+  param grip_t: length = 28 in 20..32 "Grip thickness"
+  let base = 427.5
+  let top = base + grip_z + grip_t
+  let inner = base + grip_z
+  // Straight 45 degree corners, like the connectors.
+  sketch side_view on yz(-9.6) {
+    outline = polygon([[37.5, 432], [37.5, top - 38], [75.5, top], [224.5, top], [262.5, top - 38], [262.5, 432], [232.5, 432], [232.5, inner - 26], [206.5, inner], [93.5, inner], [67.5, inner - 26], [67.5, 432]])
+  }
+  body = extrude(side_view, 19.2)
+  // Bevels along the grip and its corners, for the hand and for the look.
+  bevels = chamfer(edges(body.top, body.sides) + edges(body.bottom, body.sides), 3)
+  // The feet stay square, for full-thickness walls beside the bar.
+  sketch foot_view on yz(-9.6) { feet = repeat(rect(30, 34), at: [[52.5, 427], [247.5, 427]]) }
+  feet = extrude(foot_view, 19.2)
+  // The slot that slides over the bar.
+  sketch slot_plan on xz(0) { bar = rect(15.3, 40, center: [0, base + 0.15 - 20]) }
+  bar_slot = cut(slot_plan, depth: 330)
+  sketch pin_plan on yz(12) { holes = repeat(rect(4.3, 4.3), at: [[45, 420], [60, 420], [240, 420], [255, 420]]) }
+  pin_holes = cut(pin_plan, depth: 24)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-9.6, 150, 480], z: [-1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 2
+part "Side cover, lower" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 4, infill: 20)
+  // The outer face is flat for the print bed. Pads on the inside reach the depth bars,
+  // so the sheet clears the connectors, which stand 2.1 mm proud of the bars.
+  param sheet_t: length = 2.4 in 2..3 "Sheet thickness"
+  // The part line runs along the middle depth bar. Tongues interlock there, since both covers share its holes.
+  sketch sheet_plan on yz(-12.3) {
+    outline = rect(315, 219.4, center: [150, 100.10], corner: 2) + rect(14, 15, center: [60, 210], corner: 1) + rect(14, 15, center: [240, 210], corner: 1) - (rect(15, 16, center: [30, 210]) + rect(15, 16, center: [150, 210]) + rect(15, 16, center: [270, 210]))
+  }
+  sheet = extrude(sheet_plan, sheet_t)
+  sketch vent_plan_1 on yz(-8) { slots = repeat(slot(from: [-33.0, -33.0], to: [33.0, 33.0], width: 4), at: grid(count: [19, 1], step: [10, 10], center: [150, 153.0])) }
+  vents_1 = cut(vent_plan_1, depth: 5)
+  // Ribs keep the sheet flat.
+  sketch rib_plan on yz(-12.3) { ribs = repeat(rect(3, 184, center: [0, 104.0]), at: [[30, 0], [75, 0], [225, 0], [270, 0]]) }
+  ribs = extrude(rib_plan, 7.4)
+  sketch pad_plan on yz(-12.3) { pads = repeat(rect(13.6, 13.6, corner: 1), at: [[45, 0], [90, 0], [210, 0], [255, 0], [60, 210], [240, 210]]) }
+  pads = extrude(pad_plan, 4.8)
+  // Standard lock pins: their heads sink 0.6 mm, which leaves the 4.2 mm grip they are made for.
+  sketch pin_plan on yz(-5) { holes = repeat(rect(4.3, 4.3), at: [[45, 0], [90, 0], [210, 0], [255, 0], [60, 210], [240, 210]]) }
+  pin_holes = cut(pin_plan, depth: 8)
+  sketch head_plan on yz(-11.7) { heads = repeat(rect(8.8, 8.8, corner: 1), at: [[45, 0], [90, 0], [210, 0], [255, 0], [60, 210], [240, 210]]) }
+  pin_heads = cut(head_plan, depth: 1.3)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-12.3, 150, 100.1], z: [-1, 0, 0])
+}

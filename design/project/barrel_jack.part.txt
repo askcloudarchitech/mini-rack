@@ -1,0 +1,19 @@
+partdown 2
+part "Barrel jack 5.5 x 2.1 mm" {
+  material "Aluminum" (density: 0.0027 g/mm3)
+  color "#2a2c30"
+  bought
+  designation "Panel-mount pigtail, 10.75 mm thread"
+  // rough: collar and thread as you measured them. The thread length and the 14 mm nut are typical sizes, not measured.
+  sketch body_view on xy { body = circle(d: 10.75) }
+  body = extrude(body_view, 14)
+  sketch collar_view on xy(-2) { collar = circle(d: 12.4) }
+  collar = extrude(collar_view, 2)
+  sketch nut_view on xy(3) { nut = polygon([[7, 4.04], [0, 8.08], [-7, 4.04], [-7, -4.04], [0, -8.08], [7, -4.04]]) }
+  nut = extrude(nut_view, 2.5)
+  sketch socket_view on xy(8) { socket = circle(d: 5.6) }
+  socket = cut(socket_view, depth: 12)
+  sketch tip_view on xy(-1.5) { tip = circle(d: 2) }
+  tip = extrude(tip_view, 10)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

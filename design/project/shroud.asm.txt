@@ -1,0 +1,22 @@
+partdown 2
+assembly "Drive bay exhaust shroud" {
+  // Rail to rail is 345 with 19-unit depth bars, less 179.5 for the bay. Bay's back face to the outer face of the rear rack rail.
+  param depth: length = 165.5 in 145..260 "Bay back to rear rail"
+  // rough: room behind the bay for the adapters, plugs and the cable bend.
+  param cable_room: length = 52 in 44..70 "Room for plugs and cable bend"
+  param fan_z: length = 19.2 in 19..25 "Fan height above the bay's middle"
+
+  let collar_len = cable_room + 22
+
+  use collar = part("collar.part", collar_len: collar_len, slot_end: cable_room)
+  use lid = part("lid.part", slot_end: cable_room)
+  use hood = part("hood.part", depth: depth, collar_len: collar_len, fan_z: fan_z)
+  use plate = part("fan_plate.part", fan_z: fan_z)
+  use fan = part("fan_f12.part")
+
+  joint collar_place = fixed(world, collar.origin, same_way: true)
+  joint lid_place = fixed(collar.origin, lid.origin, same_way: true)
+  joint hood_slide = prismatic(collar.slide, hood.slide, same_way: true, limit: -6..6, at: 0)
+  joint plate_place = fixed(hood.back, plate.origin, same_way: true)
+  joint fan_place = fixed(plate.seat, fan.origin, same_way: true)
+}

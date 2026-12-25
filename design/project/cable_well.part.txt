@@ -1,0 +1,21 @@
+partdown 2
+part "Cable well" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Fills the gap between the drive bay and the bottom cover, so the cables can hang into it
+  // without letting the fan pull air in from below. It stands on the bottom cover's sheet.
+  // Heights are from the middle of the bay; y is 0 at its back face.
+  param floor_z: length = -61.7 in -62..-58 "Bottom edge, on the cover"
+  // The walls meet the underside of the bay and the collar.
+  sketch wall_plan on xy(floor_z) { walls = polygon([[-61.4, -8], [102.4, -8], [102.4, 51.4], [-61.4, 51.4]]) - polygon([[-58.4, -5.6], [99.4, -5.6], [99.4, 48.4], [-58.4, 48.4]]) }
+  walls = extrude(wall_plan, -44.75 - floor_z)
+  // A thin rim fits inside the collar's opening and keeps the well in place.
+  sketch rim_plan on xy(-44.75) { rim = polygon([[-59.6, 0.6], [-58.4, 0.6], [-58.4, 48.4], [99.4, 48.4], [99.4, 0.6], [100.6, 0.6], [100.6, 49.6], [-59.6, 49.6]]) }
+  rim = extrude(rim_plan, 2.8)
+  // Notches clear a rib that the first bottom cover had here.
+  sketch notch_plan on xy(floor_z + 6.6) { notches = rect(8, 4, center: [-60, 43]) + rect(8, 4, center: [101, 43]) }
+  notches = cut(notch_plan, depth: 8)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [20, 22, floor_z], z: [0, 0, -1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "COB LED strip" {
+  material "Silicone rubber" (density: 0.0012 g/mm3)
+  color "#ffe9c4"
+  bought
+  designation "12 V, 8 mm wide, cut from your 10 ft roll"
+  // rough: a bare strip. Cut it at the nearest cut mark, no longer than this run.
+  param run: length = 225 in 50..1000 "Longest length"
+  sketch tape_plan on xy { tape = rect(8, run) }
+  tape = extrude(tape_plan, 0.4)
+  sketch glow_plan on xy(0.4) { glow = rect(5, run - 4) }
+  glow = extrude(glow_plan, 1.2)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

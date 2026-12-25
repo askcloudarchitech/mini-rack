@@ -1,0 +1,10 @@
+partdown 2
+part "Connector 3D4W" {
+  material "PETG"
+  color "#55585d"
+  made by print(walls: 4, infill: 20, supports: false)
+  // Exported from the HomeRacker repository, so its shape matches the printed part.
+  body = import("connector_3d4w.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-8.1, -8.1, 0], z: [-1, -1, 0])
+}

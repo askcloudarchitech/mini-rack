@@ -1,0 +1,60 @@
+partdown 2
+part "Bay collar" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "ASA"
+
+  param collar_len: length = 74 in 66..110 "Collar length"
+  param slot_end: length = 52 in 44..70 "Back edge of the cable slot"
+  param bar_t: length = 4 in 3..6 "Thickness of the SATA bar"
+  // why: 222 x 89 is the bay itself, so the collar must not be larger than its back face.
+  let w = 221.5
+  let h = 88.4
+  let t = 2.5
+  let iw = w - 2 * t
+  let ih = h - 2 * t
+  let open_x = 100
+
+  // A straight box, the size of the bay's back face.
+  sketch box_plan on xz { ring = rect(w, h) - rect(iw, ih) }
+  box = extrude(box_plan, collar_len, down: true)
+
+  // The top is open so the plugged-in cables drop straight in.
+  sketch opening_plan on xy(60) { opening = rect(2 * open_x, slot_end, center: [0, slot_end / 2]) }
+  opening = cut(opening_plan, depth: 25)
+
+  // Ledges carry the lid, with a screw boss near the back end.
+  sketch ledge_plan on yz(92) {
+    ledge = polygon([[0, 41.7], [slot_end, 41.7], [slot_end, 42.5], [slot_end + 2, 42.5], [slot_end + 2, 41.7], [slot_end - 6, 33.7], [slot_end - 18, 33.7], [slot_end - 23, 38.7], [0, 38.7]])
+  }
+  ledge = extrude(ledge_plan, 12)
+  sketch ledge_root_plan on xz { root = rect(4, 5, center: [102, 41.6]) }
+  ledge_root = extrude(ledge_root_plan, slot_end, down: true)
+  other_ledge = mirror(ledge + ledge_root, across: yz)
+  lid_pilots = hole(place(origin: [0, slot_end - 11, 41.7], z: [0, 0, 1], x: [1, 0, 0]), at: [[96, 0], [-96, 0]], d: 2.6, depth: 9)
+
+  // Tabs go under the heads of the bars' outer screws and clamp the collar to the bay.
+  let tab_z = [24.92, -2.58, -30.08]
+  let tab_y = bar_t + 0.1
+  sketch tab_plan on xz(-tab_y) { tabs = repeat(rect(11.5, 16, center: [103.75, 0]), at: [[0, tab_z[0]], [0, tab_z[1]], [0, tab_z[2]]]) }
+  tabs = extrude(tab_plan, 3, down: true)
+  // Side ribs stiffen the tabs, and let them print without supports.
+  sketch gusset_plan on xy { rib = polygon([[98, tab_y], [109, tab_y], [109, tab_y + 13], [108.2, tab_y + 13], [98, tab_y + 3]]) }
+  gusset_a = extrude(gusset_plan, 2, from: tab_z[0] + 6)
+  gusset_b = extrude(gusset_plan, 2, from: tab_z[0] - 8)
+  gusset_c = extrude(gusset_plan, 2, from: tab_z[1] + 6)
+  gusset_d = extrude(gusset_plan, 2, from: tab_z[1] - 8)
+  gusset_e = extrude(gusset_plan, 2, from: tab_z[2] + 6)
+  gusset_f = extrude(gusset_plan, 2, from: tab_z[2] - 8)
+  other_tabs = mirror(tabs + gusset_a + gusset_b + gusset_c + gusset_d + gusset_e + gusset_f, across: yz)
+  tab_holes = hole(place(origin: [0, tab_y + 3, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [[103.5, -tab_z[0]], [103.5, -tab_z[1]], [103.5, -tab_z[2]], [-103.5, -tab_z[0]], [-103.5, -tab_z[1]], [-103.5, -tab_z[2]]], d: 3.6, depth: 3.05)
+
+  // The bottom is open too, so cables can hang below the bay, into the cable well.
+  sketch drop_plan on xy(-40) { drop = polygon([[-60, -1], [101, -1], [101, 50], [-60, 50]]) }
+  drop = cut(drop_plan, depth: 6)
+
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(box.end, at: [0, 0])
+}

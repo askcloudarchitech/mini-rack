@@ -1,0 +1,22 @@
+partdown 2
+part "Barrel jack keystone" {
+  material "PETG"
+  color "#2b4a39"
+  made by print(walls: 4, infill: 100, supports: false)
+  // Snaps into a patch panel port from behind, like any keystone. The jack goes in from the front and its nut
+  // tightens on the back of the 3 mm plate. It prints lying on its side, so the latch bends along its layers.
+  // Heights are from the bottom edge of the patch panel; y is 0 at the back of its 2 mm front lip.
+  param thread_d: length = 10.75 in 7.5..11.6 "Jack thread diameter"
+  param width: length = 14.3 in 14..14.6 "Insert width"
+  let jack_z = 12.4
+  sketch side_view on yz(-width / 2) {
+    outline = polygon([[-2, 4.12], [-0.3, 4.12], [-0.3, 2.8], [5.9, 2.8], [5.9, 3.95], [1, 3.95], [1, 20.87], [1.5, 21.2], [6, 20.75], [8, 20.6], [11, 20], [13.5, 19.4], [13.5, 20.4], [11, 21], [8, 21.6], [6, 22.1], [6, 23.7], [4.2, 22.2], [0.3, 22.2], [-0.3, 21.6], [-0.3, 20.2], [-2, 20.2]])
+  }
+  body = extrude(side_view, width)
+  // 0.45 mm wider than the thread, because a hole printed on its side comes out slightly small.
+  sketch bore_view on xz(3) { bore = circle(center: [0, jack_z], d: thread_d + 0.45) }
+  bore = cut(bore_view, depth: 6)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame jack = place(origin: [0, -2, jack_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [-width / 2, 0, 0], z: [-1, 0, 0])
+}

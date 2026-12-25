@@ -1,0 +1,27 @@
+partdown 2
+part "Top cover" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 4, infill: 20)
+  // One piece: 294.6 x 315 mm, so it fits the H2D with either nozzle.
+  param sheet_t: length = 2.4 in 2..3 "Sheet thickness"
+  sketch sheet_plan on xy(432.3) {
+    outline = rect(294.6, 315, center: [135, 150], corner: 3) - (rect(23, 31, center: [-1.5, 52.5]) + rect(23, 31, center: [-1.5, 247.5]) + rect(23, 31, center: [271.5, 52.5]) + rect(23, 31, center: [271.5, 247.5]))
+  }
+  sheet = extrude(sheet_plan, sheet_t, down: true)
+  // Warm air from the mini PC leaves here. The slots stop short of the case fan, so it still pulls air through the rack.
+  sketch vent_plan on xy(433) { slots = repeat(slot(from: [-45, 0], to: [45, 0], width: 4), at: grid(count: [2, 12], step: [105, 10], center: [135, 105])) }
+  vents = cut(vent_plan, depth: 5)
+  // Ribs keep the wide sheet from sagging.
+  sketch rib_plan on xy(432.3) { ribs = repeat(rect(236, 3), at: [[135, 35], [135, 175], [135, 265]]) }
+  ribs = extrude(rib_plan, 8.4, down: true)
+  sketch pad_plan on xy(432.3) { pads = repeat(rect(13.6, 13.6, corner: 1), at: [[0, 30], [0, 120], [0, 180], [0, 270], [270, 30], [270, 120], [270, 180], [270, 270]]) }
+  pads = extrude(pad_plan, 4.8, down: true)
+  // Standard lock pins, with their heads sunk 0.6 mm.
+  sketch pin_plan on xy(433) { holes = repeat(rect(4.3, 4.3), at: [[0, 30], [0, 120], [0, 180], [0, 270], [270, 30], [270, 120], [270, 180], [270, 270]]) }
+  pin_holes = cut(pin_plan, depth: 8)
+  sketch head_plan on xy(432.9) { heads = repeat(rect(8.8, 8.8, corner: 1), at: [[0, 30], [0, 120], [0, 180], [0, 270], [270, 30], [270, 120], [270, 180], [270, 270]]) }
+  pin_heads = cut(head_plan, depth: 1.3)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [135, 150, 432.3], z: [0, 0, 1])
+}

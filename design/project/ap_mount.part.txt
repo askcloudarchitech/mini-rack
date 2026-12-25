@@ -1,0 +1,38 @@
+partdown 2
+part "Zip-tie mount 1U" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Fills the spare 1U at the back. The access point stands upright in the cradle and the PoE injector
+  // lies on the pad. Every tie threads through from outside, so the rack stays closed.
+  // It prints lying on its back face, so the tie tunnels are short bridges and need no supports.
+  param ap_w: length = 46 in 40..52 "Access point width"
+  param ap_x: length = 80 in 79..82 "Access point from the middle"
+  param inj_x: length = -30 in -40..-20 "Injector from the middle"
+  param pad_t: length = 5.5 in 5..8 "Stand-off, clears the fan plates"
+  param tie_w: length = 8 in 5..9 "Tie tunnel width"
+  let half = ap_w / 2 + 1.25
+  sketch panel_plan on xz(3) { outline = rect(253.5, 43.65, center: [0, 22.225], corner: 2) }
+  panel = extrude(panel_plan, 3, down: true)
+  // Seat for the access point.
+  sketch seat_plan on xz(3) { seat = rect(2 * half + 5, 43.65, center: [ap_x, 22.225], corner: 1) }
+  seat = extrude(seat_plan, pad_t)
+  // Side walls stop it from swinging round.
+  sketch wall_plan on xz(3) { walls = rect(2.5, 43.65, center: [ap_x - half - 1.25, 22.225]) + rect(2.5, 43.65, center: [ap_x + half + 1.25, 22.225]) }
+  walls = extrude(wall_plan, pad_t + 12)
+  // Pad for the injector. It is lower than the panel, so ties can pass round it above and below.
+  sketch pad_plan on xz(3) { pad = rect(70, 36, center: [inj_x, 22.225], corner: 2) }
+  pad = extrude(pad_plan, pad_t)
+  // Two ties run sideways round the access point.
+  sketch side_view on yz(ap_x + half + 6) { tunnels = repeat(rect(2.8, tie_w), at: [[-4.4, 9], [-4.4, 35.45]]) }
+  ap_ties = cut(side_view, depth: 2 * half + 12)
+  // Two ties run up and down round the injector.
+  sketch top_view on xy(43) { tunnels = repeat(rect(tie_w, 2.8), at: [[inj_x - 24, -4.4], [inj_x + 24, -4.4]]) }
+  injector_ties = cut(top_view, depth: 42)
+  sketch hole_plan on xz(4) { slots = repeat(slot(from: [-1.2, 0], to: [1.2, 0], width: 6.6), at: [[118.25, 6.35], [118.25, 38.1], [-118.25, 6.35], [-118.25, 38.1]]) }
+  rack_slots = cut(hole_plan, depth: 6)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ap_seat = place(origin: [ap_x, -3 - pad_t, 22.225], z: [0, -1, 0], x: [1, 0, 0])
+  frame injector_seat = place(origin: [inj_x, -3 - pad_t, 22.225], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 22.225], z: [0, 1, 0])
+}

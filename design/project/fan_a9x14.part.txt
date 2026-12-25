@@ -1,0 +1,17 @@
+partdown 2
+part "Noctua NF-A9x14" {
+  mass 70 g
+  color "#a98a68"
+  bought
+  designation "Noctua NF-A9x14 PWM fan with its screws"
+  // rough: 92 x 92 x 14 mm frame with holes 82.5 mm apart, from the maker's figures. The blades are only a picture.
+  sketch frame_plan on xz { frame_shape = rect(92, 92, corner: 5) - circle(d: 87) - repeat(circle(d: 4.4), at: [[41.25, 41.25], [-41.25, 41.25], [41.25, -41.25], [-41.25, -41.25]]) }
+  housing = extrude(frame_plan, 14)
+  sketch strut_plan on xz { struts = (repeat(rect(90, 3), at: [[0, 0]]) + rect(3, 90)) & circle(d: 89) }
+  struts = extrude(strut_plan, 2)
+  sketch hub_plan on xz { hub = circle(d: 34) }
+  hub = extrude(hub_plan, 13)
+  sketch blade_plan on xz(4) { blades = spin(polygon([[15, -5], [30, -3], [42, 3], [41, 17], [28, 12], [15, 5]], corner: 1), count: 9) }
+  blades = extrude(blade_plan, 6)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

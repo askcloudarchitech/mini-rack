@@ -1,0 +1,10 @@
+partdown 2
+part "Adapter 1U right" {
+  material "PETG"
+  color "#55585d"
+  made by print(walls: 4, infill: 20, supports: false)
+  // Exported from the HomeRacker repository, so its shape matches the printed part.
+  body = import("adapter_1u_right.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [262.863, -22.5000, 0], z: [0, -1, 0])
+}

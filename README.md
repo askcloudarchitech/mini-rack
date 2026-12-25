@@ -1,0 +1,74 @@
+# Mini rack
+
+A 10-inch, 3D-printed server rack for a six-drive NAS, a mini PC, a network switch and one 12 V power supply. The frame is built from [HomeRacker](https://github.com/kellerlabs/homeracker) bars, connectors and lock pins.
+
+![The rack with its lights on](images/front-lights.jpg)
+
+| Version | What it is |
+|---|---|
+| [v1](https://github.com/askcloudarchitech/mini-rack/releases/tag/v1) | TL-SG108 switch, access point tied to the back, original power panel |
+| [v2](https://github.com/askcloudarchitech/mini-rack/releases/tag/v2) | PoE switch, access point inside, redesigned power panel. In progress |
+
+**You are looking at v1.** v1 is the build in progress now. It uses a TP-Link TL-SG108 switch, with the access point tied to the back.
+
+## Safety
+
+**This rack contains mains wiring. A mistake can kill someone or start a fire.** Have someone qualified do the wiring or check it before you plug it in. Unplug the rack at the wall before you open or reach into it. Put a fuse on every 12 V wire. Use this design at your own risk.
+
+> **v1 power panel: known problems.** The back of the mains inlet is open, the cable slot is wide enough for a finger to reach live terminals, and there is no fuse block. v2 redesigns this panel. If you build v1, consider using the v2 power panel from the [v2 release](https://github.com/askcloudarchitech/mini-rack/releases/tag/v2).
+
+## Print it
+
+Three Bambu Studio projects, laid out for a Bambu Lab H2D (the largest covers are 315 x 295 mm):
+
+1. [`1-homeracker-parts.3mf`](print/1-homeracker-parts.3mf): bars, connectors, feet, lock pins, rack adapters
+2. [`2-custom-homeracker-parts.3mf`](print/2-custom-homeracker-parts.3mf): LED clips, covers, handles
+3. [`3-server-u-parts.3mf`](print/3-server-u-parts.3mf): trays, panels, fan plates and the drive exhaust
+
+Single parts are in [`print/stl`](print/stl). The files have not been test-sliced, and not every part has been printed yet, so check the fit with one piece before you print a full plate. The two top depth bars carry the handles: print them solid.
+
+- [Parts list](docs/parts-list.md)
+- [Build steps](docs/build-steps.md)
+
+## What was designed for this rack
+
+| Part | What it does |
+|---|---|
+| LED strip clip | Snaps into any free HomeRacker lock-pin hole and holds an 8 mm LED strip |
+| Top, bottom and side covers | Pin onto the bars, with vents beside the electronics |
+| Handles | Sit over the top depth bars |
+| Mini-ITX tray, 2U | Motherboard tray with a front I/O cutout |
+| Barrel jack keystone | Puts a 5.5 x 2.1 mm panel jack (10.75 mm thread) in a keystone port |
+| Drive exhaust | Collar, cable well, lid, hood and 3U plate that duct a 120 mm fan to the drive bay |
+| Case fan plate, 3U | Holds a Noctua NF-A9x14 |
+| Power panel, 1U back | Fused inlet, three keystone ports and a tray for the supply |
+| Zip-tie mount, 1U back | Holds an access point and its PoE injector outside the rack |
+
+![The back](images/back.jpg)
+
+## Edit it
+
+- `design/project` holds the 3D model as text files, for Claude's 3D Builds. Downloaded parts are left out, so there are gaps where they go.
+- `src/power_panel.scad` is the power panel in OpenSCAD.
+
+The rack measures 345 mm from front rail to back rail.
+
+## Credits and downloaded parts
+
+These parts are used in the rack but are not in this repository. Get them from their designers.
+
+| Part | Designer | Where |
+|---|---|---|
+| Switch mount: TP-Link 8 Port Switch (TL-SG108) 10 in Rack Mount | FadyFaheem | [MakerWorld](https://makerworld.com/en/models/1765496-tp-link-8-port-switch-tl-sg108-10-in-rack-mount) |
+| Patch panel and labels: Customizable 10" Keystone Panel, 12 ports | See its page | [MakerWorld](https://makerworld.com/en/models/2964908) |
+| Mini PC mount: made with 10in Server Rack Mount Generator | StanDaMan | [MakerWorld](https://makerworld.com/en/models/3331930) |
+| Six-drive 2U bay, drive sleds and SATA bars | To be added | To be added |
+| USB hub mount, 1U | To be added | To be added |
+
+HomeRacker is by [KellerLab](https://makerworld.com/en/@kellerlab), and its models are licensed under CC BY-SA 4.0. The bars, connectors, feet, lock pins, adapters and end covers here were generated from its files. The covers, handles and LED clips were made to fit them. HomeRacker is an unregistered trademark of Patrick Poetz. This project is not affiliated with it.
+
+The custom parts were designed with help from Claude.
+
+## License
+
+[Creative Commons Attribution-ShareAlike 4.0](LICENSE). You can use, change and share it, even commercially, if you credit this project and HomeRacker and share your version under the same license.

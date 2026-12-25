@@ -1,0 +1,10 @@
+partdown 2
+part "Foot insert" {
+  material "PETG"
+  color "#55585d"
+  made by print(walls: 4, infill: 20, supports: false)
+  // Exported from the HomeRacker repository, so its shape matches the printed part.
+  body = import("foot.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -8.5512], z: [0, 0, -1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Mean Well LRS-200" {
+  material "Aluminum" (density: 0.00089 g/mm3)
+  color "#b9bec4"
+  bought
+  designation "LRS-200-12"
+  // rough: only its 215 x 115 x 30 mm outline, so you can see the room it takes.
+  sketch plan on xy(3.895) { outline = rect(115, 215, center: [49.6, 116.5]) }
+  unit = extrude(plan, 30)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

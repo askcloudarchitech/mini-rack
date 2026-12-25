@@ -1,0 +1,11 @@
+partdown 2
+part "Support 19 units, under a handle" {
+  material "PETG"
+  color "#55585d"
+  made by print(walls: 8, infill: 100, supports: false)
+  // Exported from the HomeRacker repository, so its shape matches the printed part.
+  body = import("support_19u.stl")
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit it with the layer lines standing upright, so that lifting cannot pull the layers apart.
+  frame print_bed = place(origin: [-7.5, 0, 0], z: [-1, 0, 0])
+}

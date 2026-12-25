@@ -1,0 +1,59 @@
+partdown 2
+part "Tapered hood" {
+  material "PETG"
+  color "#1c1d20"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "ASA"
+
+  param depth: length = 165.5 in 145..260 "Bay back to fan plate"
+  param collar_len: length = 74 in 66..110 "Collar length"
+  param fan_z: length = 19.2 in 19..25 "Fan height above the bay's middle"
+  param slip: length = 0.4 in 0.2..0.8 "Slide gap on each side"
+  let w = 216.5 - 2 * slip
+  let h = 83.4 - 2 * slip
+  let t = 2.6
+  let front = collar_len - 14
+  let taper = front + 20
+  let seat = depth - 27
+  let fan = 121.4
+  let end = fan + 4.8
+  // why: the sides taper all the way to the plate, past the fan, so a short rack keeps a printable slope.
+  let seat_w = w + (end - w) * (seat - taper) / (depth - taper)
+
+  // The front slides inside the collar: 14 mm in, with 6 mm to spare either way.
+  sketch mouth_plan on xz(-front) { mouth = rect(w, h, corner: 2) }
+  mouth = extrude(mouth_plan, 20, down: true)
+  // The taper leads the air to the fan.
+  sketch wide on xz(-taper) { outline = rect(w, h, corner: 2) }
+  sketch middle on xz(-seat) { outline = rect(seat_w, end, center: [0, fan_z], corner: 2) }
+  sketch narrow on xz(-depth) { outline = rect(end, end, center: [0, fan_z], corner: 2) }
+  taper_front = loft([wide, middle])
+  // From here back the fan's frame sits inside, between the top and bottom walls.
+  taper_back = loft([middle, narrow])
+  // Solid blocks on the flanks take the screws from the fan plate.
+  let bolt_x = 80
+  let bolt_dz = 33
+  let bolts = [[bolt_x, fan_z + bolt_dz], [bolt_x, fan_z - bolt_dz], [-bolt_x, fan_z + bolt_dz], [-bolt_x, fan_z - bolt_dz]]
+  sketch block_plan on xz(-(depth - 11)) { blocks = repeat(rect(21, 13), at: [[75.5, fan_z + bolt_dz], [75.5, fan_z - bolt_dz], [-75.5, fan_z + bolt_dz], [-75.5, fan_z - bolt_dz]]) }
+  blocks = extrude(block_plan, 11, down: true)
+
+  // Hollow, all the way through.
+  sketch mouth_in on xz(-(front - 1)) { inner = rect(w - 2 * t, h - 2 * t, corner: 1.5) }
+  mouth_hollow = cut(mouth_in, depth: 21)
+  sketch wide_in on xz(-taper) { inner = rect(w - 2 * t, h - 2 * t, corner: 1.5) }
+  sketch middle_in on xz(-seat) { inner = rect(seat_w - 2 * t, fan, center: [0, fan_z], corner: 1.5) }
+  sketch narrow_in on xz(-depth) { inner = rect(fan, fan, center: [0, fan_z], corner: 1.5) }
+  hollow_front = cut(loft: [wide_in, middle_in])
+  hollow_back = cut(loft: [middle_in, narrow_in])
+
+  // M3 x 12 screws come through the fan plate and cut their own thread here.
+  screw_pilots = hole(place(origin: [0, depth, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [[bolt_x, -(fan_z + bolt_dz)], [bolt_x, -(fan_z - bolt_dz)], [-bolt_x, -(fan_z + bolt_dz)], [-bolt_x, -(fan_z - bolt_dz)]], d: 2.6, depth: 9)
+  // Two exits for the fan's cable, so it can be turned to suit.
+  sketch lead_plan on xz(-(depth - 5)) { leads = rect(16, 12, center: [32, fan_z + 64]) + rect(16, 12, center: [-32, fan_z + 64]) }
+  lead_exits = cut(lead_plan, depth: 6)
+
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame back = place(origin: [0, depth, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(taper_back.end, at: [0, 0])
+}

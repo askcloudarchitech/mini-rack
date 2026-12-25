@@ -1,0 +1,17 @@
+partdown 2
+part "Noctua NF-F12 5V PWM" {
+  mass 165 g
+  color "#a98a68"
+  bought
+  designation "Noctua NF-F12 5V PWM fan with its screws"
+  // rough: 120 x 120 x 25 mm frame with holes 105 mm apart, from the maker's figures. The blades are only a picture.
+  sketch frame_plan on xz { frame_shape = rect(120, 120, corner: 6) - circle(d: 114) - repeat(circle(d: 4.4), at: [[52.5, 52.5], [-52.5, 52.5], [52.5, -52.5], [-52.5, -52.5]]) }
+  housing = extrude(frame_plan, 25)
+  sketch strut_plan on xz { struts = (repeat(rect(117, 3), at: [[0, 0]]) + rect(3, 117)) & circle(d: 116) }
+  struts = extrude(strut_plan, 4)
+  sketch hub_plan on xz { hub = circle(d: 42) }
+  hub = extrude(hub_plan, 23)
+  sketch blade_plan on xz(7) { blades = spin(polygon([[19, -8], [38, -6], [55, 2], [54, 24], [37, 17], [19, 7]], corner: 1), count: 7) }
+  blades = extrude(blade_plan, 14)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
