@@ -35,6 +35,7 @@ Single parts are in [`print/stl`](print/stl). The files have not been test-slice
 | Part | What it does |
 |---|---|
 | LED strip clip | Snaps into any free HomeRacker lock-pin hole and holds an 8 mm LED strip |
+| Trimmed 2U top end cover | A HomeRacker end cover with 1.5 mm off its underside, to clear a tall 1U mount |
 | Top, bottom and side covers | Pin onto the bars, with vents beside the electronics |
 | Handles | Sit over the top depth bars |
 | Mini-ITX tray, 2U | Motherboard tray with a front I/O cutout |
